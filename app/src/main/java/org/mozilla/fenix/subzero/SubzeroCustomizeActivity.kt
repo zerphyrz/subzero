@@ -79,6 +79,9 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
             val bump: () -> Unit = {
                 version++
                 subzero.themeVersion++
+                // Rebuild the screen so the new colors (Compose and classic views alike) show right away.
+                // The scroll position is kept across the rebuild.
+                recreate()
             }
             // Reading [version] here makes the whole theme recompose (and re-read the settings) on every change.
             val dark =
