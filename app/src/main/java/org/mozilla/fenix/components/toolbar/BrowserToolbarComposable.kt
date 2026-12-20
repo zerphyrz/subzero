@@ -54,6 +54,7 @@ import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.appstate.AppAction.SearchAction.SearchEnded
 import org.mozilla.fenix.components.toolbar.ToolbarPosition.BOTTOM
 import org.mozilla.fenix.components.toolbar.ToolbarPosition.TOP
+import org.mozilla.fenix.subzero.SubzeroChrome
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.utils.Settings
 
@@ -136,7 +137,12 @@ class BrowserToolbarComposable(
                 }
 
                 FirefoxTheme {
-                    val materialColors = MaterialTheme.colorScheme
+                    // Subzero: Quetta-style chrome (black toolbar, grey tab strip) for normal tabs.
+                    val materialColors =
+                        when (customTabSession) {
+                            null -> SubzeroChrome.toolbarColorScheme()
+                            else -> MaterialTheme.colorScheme
+                        }
                     val colorScheme =
                         remember(customColors.value, materialColors) {
                             materialColors.copy(
@@ -171,6 +177,7 @@ class BrowserToolbarComposable(
                                         cfr = toolbarCFR,
                                         useMinimalBottomToolbarWhenEnteringText =
                                             settings.shouldUseMinimalBottomToolbarWhenEnteringText,
+                                        showDivider = customTabSession != null,
                                     )
                                     if (customTabSession == null) {
                                         searchSuggestionsContent(Modifier.weight(1f))

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Close all tabs: stacked tab with a cross. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8,3.5h10.5a2,2 0,0 1,2 2v10.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="@color/mozac_ui_icons_fill"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M5,7.5h10a2,2 0,0 1,2 2v10a2,2 0,0 1,-2 2h-10a2,2 0,0 1,-2 -2v-10a2,2 0,0 1,2 -2z"
+        android:strokeWidth="1.8"
+        android:strokeColor="@color/mozac_ui_icons_fill" />
+    <path
+        android:pathData="M7.5,12l5,5M12.5,12l-5,5"
+        android:strokeWidth="1.8"
+        android:strokeColor="@color/mozac_ui_icons_fill"
+        android:strokeLineCap="round" />
+</vector>

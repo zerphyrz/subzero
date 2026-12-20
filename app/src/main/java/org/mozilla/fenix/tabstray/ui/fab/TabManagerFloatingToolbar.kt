@@ -9,6 +9,17 @@ import androidx.annotation.VisibleForTesting
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import mozilla.components.ui.tabcounter.TabCounter
+import org.mozilla.fenix.ext.components
+import org.mozilla.fenix.tabstray.data.TabsTrayItem
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -94,57 +105,185 @@ internal fun TabManagerFloatingToolbar(
         enter = fadeIn(),
         exit = fadeOut(),
     ) {
+        SubzeroTabsTrayBottomBar(
+            state = state,
+            onAction = onAction,
+            onOpenNewNormalTabClicked = onOpenNewNormalTabClicked,
+            onOpenNewPrivateTabClicked = onOpenNewPrivateTabClicked,
+            onTabSettingsClick = onTabSettingsClick,
+            onRecentlyClosedClick = onRecentlyClosedClick,
+            onAccountSettingsClick = onAccountSettingsClick,
+            onDeleteAllTabsClick = onDeleteAllTabsClick,
+        )
+    }
+}
+
+/**
+ * Subzero's Quetta-style bottom bar for the tabs tray:
+ * menu, clean up (close other tabs), a big "new tab" button, the tab count and close all tabs.
+ */
+@Suppress("LongParameterList", "LongMethod")
+@Composable
+private fun SubzeroTabsTrayBottomBar(
+    state: TabsTrayState,
+    onAction: (TabsTrayAction) -> Unit,
+    onOpenNewNormalTabClicked: () -> Unit,
+    onOpenNewPrivateTabClicked: () -> Unit,
+    onTabSettingsClick: () -> Unit,
+    onRecentlyClosedClick: () -> Unit,
+    onAccountSettingsClick: () -> Unit,
+    onDeleteAllTabsClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    var showMenu by remember { mutableStateOf(false) }
+    var showCloseAllTabsDialog by remember { mutableStateOf(false) }
+    val isPrivatePage = state.selectedPage == Page.PrivateTabs
+    val pageTabIds =
+        if (isPrivatePage) {
+            state.privateBrowsing.tabs.map { it.id }
+        } else {
+            state.normalTabsState.items.filterIsInstance<TabsTrayItem.Tab>().map { it.id }
+        }
+
+    val menuItems =
+        generateMenuItems(
+            selectedPage = state.selectedPage,
+            normalTabCount = state.normalTabsState.items.size,
+            privateTabCount = state.privateBrowsing.tabs.size,
+            homepageAsNewTabEnabled = state.config.homepageAsNewTabEnabled,
+            onAccountSettingsClick = onAccountSettingsClick,
+            onTabSettingsClick = onTabSettingsClick,
+            onRecentlyClosedClick = onRecentlyClosedClick,
+            onNewTabGroupClick = { onAction(TabGroupAction.NewTabGroupMenuClicked) },
+            onEnterMultiselectModeClick = { onAction(TabsTrayAction.EnterSelectMode) },
+            onSelectAllTabsClick = { onAction(TabsTrayAction.SelectAllNormalTabs) },
+            onDeleteAllTabsClick = { showCloseAllTabsDialog = true },
+        )
+
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest) {
         Row(
-            modifier = Modifier.padding(horizontal = FirefoxTheme.layout.space.static200),
+            modifier =
+                Modifier.fillMaxWidth()
+                    .navigationBarsPadding()
+                    .height(72.dp)
+                    .padding(horizontal = FirefoxTheme.layout.space.static200),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.CenterStart,
+            IconButton(
+                onClick = {
+                    onAction(TabsTrayAction.ThreeDotMenuShown)
+                    showMenu = true
+                },
+                contentDescription = stringResource(id = R.string.open_tabs_menu),
+                modifier = Modifier.testTag(TabsTrayTestTag.THREE_DOT_BUTTON),
             ) {
-                if (state.selectedPage != Page.TabGroups) {
-                    FloatingToolbarActions(
-                        state = state,
-                        onMenuShown = {
-                            onAction(TabsTrayAction.ThreeDotMenuShown)
-                        },
-                        onEnterMultiselectModeClick = {
-                            onAction(TabsTrayAction.EnterSelectMode)
-                        },
-                        onSelectAllTabsClick = {
-                            onAction(TabsTrayAction.SelectAllNormalTabs)
-                        },
-                        onTabSettingsClick = onTabSettingsClick,
-                        onRecentlyClosedClick = onRecentlyClosedClick,
-                        onNewTabGroupClick = {
-                            onAction(TabGroupAction.NewTabGroupMenuClicked)
-                        },
-                        onAccountSettingsClick = onAccountSettingsClick,
-                        onDeleteAllTabsClick = onDeleteAllTabsClick,
-                        onSearchClicked = {
-                            onAction(TabsTrayAction.TabSearchClicked)
-                        },
-                    )
-                }
+                Icon(
+                    painter = painterResource(iconsR.drawable.mozac_ic_more_grid_24),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+
+                DropdownMenu(
+                    menuItems = menuItems,
+                    expanded = showMenu,
+                    onDismissRequest = { showMenu = false },
+                )
             }
 
-            Spacer(modifier = Modifier.width(FirefoxTheme.layout.space.static100))
+            IconButton(
+                onClick = {
+                    val others = pageTabIds.filter { it != state.selectedTabId }
+                    if (others.isNotEmpty()) {
+                        context.components.useCases.tabsUseCases.removeTabs(others)
+                    }
+                },
+                contentDescription = stringResource(id = R.string.subzero_close_other_tabs),
+                enabled = pageTabIds.size > 1,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_sz_broom_24),
+                    contentDescription = null,
+                    tint =
+                        if (pageTabIds.size > 1) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                )
+            }
 
             Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.CenterEnd,
+                modifier =
+                    Modifier.size(width = 64.dp, height = 52.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.primary)
+                        .clickable(
+                            onClickLabel =
+                                stringResource(if (isPrivatePage) R.string.add_private_tab else R.string.add_tab),
+                        ) {
+                            if (isPrivatePage) onOpenNewPrivateTabClicked() else onOpenNewNormalTabClicked()
+                        }
+                        .testTag(TabsTrayTestTag.FAB),
+                contentAlignment = Alignment.Center,
             ) {
-                FloatingToolbarFAB(
-                    state = state,
-                    onOpenNewNormalTabClicked = onOpenNewNormalTabClicked,
-                    onOpenNewPrivateTabClicked = onOpenNewPrivateTabClicked,
-                    onSyncedTabsFabClicked = onSyncedTabsFabClicked,
-                    onTabGroupsFabClicked = {
-                        onAction(TabGroupAction.NewTabGroupFabClicked)
-                    },
+                Icon(
+                    painter = painterResource(iconsR.drawable.mozac_ic_plus_24),
+                    contentDescription = stringResource(if (isPrivatePage) R.string.add_private_tab else R.string.add_tab),
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+
+            IconButton(
+                onClick = {
+                    onAction(TabsTrayAction.PageSelected(if (isPrivatePage) Page.NormalTabs else Page.PrivateTabs))
+                },
+                contentDescription =
+                    stringResource(
+                        id =
+                            if (isPrivatePage) {
+                                R.string.tabs_header_normal_tabs_counter_title
+                            } else {
+                                R.string.tabs_header_private_tabs_counter_title
+                            },
+                        (if (isPrivatePage) state.normalTabsState.tabCount else state.privateBrowsing.tabs.size)
+                            .toString(),
+                    ),
+            ) {
+                TabCounter(
+                    tabCount = pageTabIds.size,
+                    showTabCount = state.hasTabDataLoaded,
+                )
+            }
+
+            IconButton(
+                onClick = { showCloseAllTabsDialog = true },
+                contentDescription = stringResource(id = R.string.tab_manager_close_all_tabs_dialog_confirm),
+                enabled = pageTabIds.isNotEmpty(),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_sz_close_all_24),
+                    contentDescription = null,
+                    tint =
+                        if (pageTabIds.isNotEmpty()) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                 )
             }
         }
+    }
+
+    if (showCloseAllTabsDialog) {
+        CloseAllTabsConfirmationDialog(
+            onConfirm = {
+                showCloseAllTabsDialog = false
+                onDeleteAllTabsClick()
+            },
+            onDismiss = { showCloseAllTabsDialog = false },
+        )
     }
 }
 

@@ -32,8 +32,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -94,8 +96,11 @@ private const val TAB_STRIP_VISIBILITY_ANIMATION_MS = 150
 
 private val minTabStripItemWidth = 130.dp
 private val maxTabStripItemWidth = 280.dp
-private val tabItemHeight = 40.dp
-private val spaceBetweenTabs = 4.dp
+private val tabItemHeight = 38.dp
+private val spaceBetweenTabs = 2.dp
+
+/** Subzero: Quetta-style tabs have rounded top corners and sit flush on the toolbar. */
+private val subzeroTabShape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
 private val tabStripListContentStartPadding = 8.dp
 private val titleFadeWidth = 16.dp
 
@@ -259,12 +264,12 @@ private fun TabStripContent(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.weight(1f, fill = false).fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TabsList(
                 state = state,
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.weight(1f, fill = false).align(Alignment.Bottom),
                 colors = colors,
                 onCloseTabClick = onCloseTabClick,
                 onSelectedTabClick = onSelectedTabClick,
@@ -414,15 +419,8 @@ private fun TabItem(
     TabStripCard(
         modifier = modifier.height(tabItemHeight),
         backgroundColor = backgroundColor,
-        border =
-            if (state.isSelected) {
-                BorderStroke(
-                    width = 1.dp,
-                    brush = FirefoxTheme.gradients.tabOutline.brush,
-                )
-            } else {
-                null
-            },
+        border = null,
+        shape = subzeroTabShape,
     ) {
         Row(
             modifier =
@@ -524,9 +522,12 @@ private fun TabStripIcon(
                 modifier = Modifier.size(tabStripIconSize).clip(CircleShape),
             )
         } else if (url == ABOUT_HOME_URL) {
-            Favicon(
-                imageResource = R.drawable.ic_firefox,
-                size = tabStripIconSize,
+            // Subzero: the start page shows the Subzero star.
+            Icon(
+                painter = painterResource(R.drawable.ic_sz_star_24),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(tabStripIconSize),
             )
         } else {
             Favicon(

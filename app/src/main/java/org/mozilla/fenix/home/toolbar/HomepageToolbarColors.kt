@@ -9,6 +9,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.colorResource
 import org.mozilla.fenix.R
+import org.mozilla.fenix.subzero.SubzeroChrome
+
+/** Subzero always draws a solid toolbar on the homepage, like Quetta. */
+private const val SUBZERO_SOLID_HOMEPAGE_TOOLBAR = true
 
 /**
  * Returns the wallpaper and browsing mode derived colors for home content.
@@ -21,7 +25,9 @@ fun homepageToolbarColors(
     isPrivateMode: Boolean,
     shouldUseEdgeToEdgeColors: Boolean,
 ): ColorScheme {
-    val colors = MaterialTheme.colorScheme
+    // Subzero: the homepage toolbar uses the same solid Quetta-style chrome as the browser toolbar.
+    val colors = SubzeroChrome.toolbarColorScheme(MaterialTheme.colorScheme)
+    if (SUBZERO_SOLID_HOMEPAGE_TOOLBAR) return colors
 
     return when {
         isPrivateMode ->

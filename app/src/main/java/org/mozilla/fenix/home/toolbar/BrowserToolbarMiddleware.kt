@@ -6,6 +6,8 @@ package org.mozilla.fenix.home.toolbar
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import android.speech.RecognizerIntent
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -102,6 +104,7 @@ import org.mozilla.fenix.search.ext.searchEngineShortcuts
 import org.mozilla.fenix.settings.ShortcutType
 import org.mozilla.fenix.tabstray.redux.state.Page
 import org.mozilla.fenix.translations.TranslationsEnabledSettings
+import org.mozilla.fenix.subzero.SubzeroAdBlocker
 import org.mozilla.fenix.utils.Settings
 
 // Speculative delay for putting the toolbar in edit mode after an initial voice search request.
@@ -118,6 +121,9 @@ internal sealed class DisplayActions : BrowserToolbarEvent {
     data class StoriesClicked(override val source: Source) : DisplayActions()
 
     data class PrivateModeClicked(override val source: Source) : DisplayActions()
+
+    /** Subzero: the ad blocker extension button (opens the extension popup). */
+    data object SubzeroAdBlockerClicked : DisplayActions()
 }
 
 internal sealed class TabCounterInteractions : BrowserToolbarEvent {
@@ -207,8 +213,20 @@ class BrowserToolbarMiddleware(
                 updateTabsCount(store)
                 updateMenuHighlight(store)
                 observePageNavigationStatus(store)
+                observeSubzeroAdBlocker(store)
 
                 observeTranslationsFeatureAvailabilityUpdates(store)
+            }
+
+            is DisplayActions.SubzeroAdBlockerClicked -> {
+                val extension = browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+                val browserAction = extension?.browserAction
+                if (browserAction != null) {
+                    browserAction.onClick()
+                } else {
+                    navController.navigate(NavGraphDirections.actionGlobalAddonsManagementFragment())
+                }
+                next(action)
             }
 
             is EnterEditMode -> {
@@ -450,12 +468,21 @@ class BrowserToolbarMiddleware(
                         settings.showPocketRecommendationsFeature &&
                         !browsingModeManager.mode.isPrivate
                 },
+                // Subzero: Quetta-style home, back, forward and reload on wide screens.
+                HomeToolbarActionConfig(HomeToolbarAction.SubzeroHome) { isWideScreen() },
                 HomeToolbarActionConfig(HomeToolbarAction.Back) {
                     isWideScreen() && settings.enableHomepageAsNewTab
+                },
+                HomeToolbarActionConfig(HomeToolbarAction.FakeBack) {
+                    isWideScreen() && !settings.enableHomepageAsNewTab
                 },
                 HomeToolbarActionConfig(HomeToolbarAction.Forward) {
                     isWideScreen() && settings.enableHomepageAsNewTab
                 },
+                HomeToolbarActionConfig(HomeToolbarAction.FakeForward) {
+                    isWideScreen() && !settings.enableHomepageAsNewTab
+                },
+                HomeToolbarActionConfig(HomeToolbarAction.SubzeroReload) { isWideScreen() },
             )
             .filter { config -> config.isVisible() }
             .map { config -> buildHomeAction(config.action, Source.AddressBar.BrowserStart) }
@@ -469,6 +496,10 @@ class BrowserToolbarMiddleware(
                 HomeToolbarActionConfig(HomeToolbarAction.PrivateMode) {
                     settings.isHomepageMiddleSearchEnabled
                 },
+                HomeToolbarActionConfig(HomeToolbarAction.SubzeroAdBlocker) {
+                    isWideWindow && isSubzeroAdBlockerButtonAvailable()
+                },
+                HomeToolbarActionConfig(HomeToolbarAction.SubzeroDesktopMode) { isWideWindow },
                 HomeToolbarActionConfig(HomeToolbarAction.TabCounter) {
                     !shouldUseExpandedToolbar || !isTallWindow || isWideWindow
                 },
@@ -561,6 +592,36 @@ class BrowserToolbarMiddleware(
                     )
             }
         }
+    }
+
+    private var subzeroAdBlockerIcon: Drawable? = null
+
+    private fun observeSubzeroAdBlocker(store: Store<BrowserToolbarState, BrowserToolbarAction>) {
+        browserStore.observeWhileActive {
+            distinctUntilChangedBy { state ->
+                val extension = state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+                Triple(extension?.enabled, extension?.allowedInPrivateBrowsing, extension?.browserAction != null)
+            }
+                .collect {
+                    if (subzeroAdBlockerIcon == null) {
+                        val loadIcon =
+                            browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]?.browserAction?.loadIcon
+                        val sizePx =
+                            uiContext.resources.getDimensionPixelSize(R.dimen.subzero_toolbar_extension_icon_size)
+                        val bitmap = loadIcon?.let { runCatching { it(sizePx) }.getOrNull() }
+                        subzeroAdBlockerIcon = bitmap?.let { BitmapDrawable(uiContext.resources, it) }
+                    }
+                    updateEndBrowserActions(store)
+                }
+        }
+    }
+
+    private fun isSubzeroAdBlockerButtonAvailable(): Boolean {
+        val extension = browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+        return extension != null &&
+            extension.enabled &&
+            extension.browserAction != null &&
+            (!browsingModeManager.mode.isPrivate || extension.allowedInPrivateBrowsing)
     }
 
     private fun updateToolbarActionsBasedOnBrowsingMode(store: Store<BrowserToolbarState, BrowserToolbarAction>) {
@@ -659,6 +720,11 @@ class BrowserToolbarMiddleware(
         FakeBack,
         Forward,
         FakeSummarize,
+        FakeForward,
+        SubzeroHome,
+        SubzeroReload,
+        SubzeroAdBlocker,
+        SubzeroDesktopMode,
     }
 
     private data class HomeToolbarActionConfig(
@@ -674,6 +740,17 @@ class BrowserToolbarMiddleware(
             drawableResId = drawableResId,
             contentDescription = contentDescription,
             state = ActionButton.State.DISABLED,
+            onClick = FakeClicked,
+        )
+
+    /** A button that looks enabled but has nothing to do on the homepage (Quetta keeps these visible). */
+    private fun createInertActionButtonRes(
+        @DrawableRes drawableResId: Int,
+        @StringRes contentDescription: Int,
+    ) =
+        ActionButtonRes(
+            drawableResId = drawableResId,
+            contentDescription = contentDescription,
             onClick = FakeClicked,
         )
 
@@ -795,6 +872,48 @@ class BrowserToolbarMiddleware(
                     drawableResId = iconsR.drawable.mozac_ic_translate_24,
                     contentDescription = R.string.browser_toolbar_translate,
                 )
+
+            HomeToolbarAction.FakeForward ->
+                createFakeActionButtonRes(
+                    drawableResId = iconsR.drawable.mozac_ic_forward_24,
+                    contentDescription = R.string.browser_menu_forward,
+                )
+
+            HomeToolbarAction.SubzeroHome ->
+                createInertActionButtonRes(
+                    drawableResId = iconsR.drawable.mozac_ic_home_24,
+                    contentDescription = R.string.browser_menu_homepage,
+                )
+
+            HomeToolbarAction.SubzeroReload ->
+                createInertActionButtonRes(
+                    drawableResId = iconsR.drawable.mozac_ic_arrow_clockwise_24,
+                    contentDescription = R.string.browser_menu_refresh,
+                )
+
+            HomeToolbarAction.SubzeroDesktopMode ->
+                createInertActionButtonRes(
+                    drawableResId = R.drawable.ic_sz_desktop_off_24,
+                    contentDescription = R.string.browser_menu_desktop_site,
+                )
+
+            HomeToolbarAction.SubzeroAdBlocker -> {
+                val icon = subzeroAdBlockerIcon
+                if (icon != null) {
+                    ActionButton(
+                        drawable = icon,
+                        shouldTint = false,
+                        contentDescription = uiContext.getString(R.string.subzero_adblock),
+                        onClick = DisplayActions.SubzeroAdBlockerClicked,
+                    )
+                } else {
+                    ActionButtonRes(
+                        drawableResId = iconsR.drawable.mozac_ic_shield_checkmark_24,
+                        contentDescription = R.string.subzero_adblock,
+                        onClick = DisplayActions.SubzeroAdBlockerClicked,
+                    )
+                }
+            }
 
             HomeToolbarAction.FakeHomepage ->
                 createFakeActionButtonRes(
