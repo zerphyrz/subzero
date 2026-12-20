@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -85,8 +86,11 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
                         ThemeMode.SYSTEM -> isNight()
                     }
                 }
-            FirefoxTheme(theme = if (dark) Theme.Dark else Theme.Light) {
-                CustomizeScreen(onChanged = bump, onBack = ::finish)
+            // A fresh composition per change, so the theme is rebuilt from the new settings.
+            key(version) {
+                FirefoxTheme(theme = if (dark) Theme.Dark else Theme.Light) {
+                    CustomizeScreen(onChanged = bump, onBack = ::finish)
+                }
             }
         }
     }

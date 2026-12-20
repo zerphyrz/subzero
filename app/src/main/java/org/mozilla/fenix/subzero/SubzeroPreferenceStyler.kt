@@ -31,6 +31,7 @@ private const val CARD_RADIUS_DP = 22f
 private const val SIDE_MARGIN_DP = 14f
 private const val GROUP_GAP_DP = 6f
 private const val HEADER_TEXT_SP = 13f
+private const val TABLET_COLUMN_DP = 760
 
 /**
  * Gives every settings screen the Quetta look: rows grouped into rounded cards on a dark sheet,
@@ -53,6 +54,14 @@ object SubzeroPreferenceStyler : FragmentManager.FragmentLifecycleCallbacks() {
         list.setBackgroundColor(context.getColorFromAttr(materialR.attr.colorSurfaceContainerLowest))
         (list.parent as? View)?.setBackgroundColor(context.getColorFromAttr(materialR.attr.colorSurfaceContainerLowest))
         list.addItemDecoration(GroupedCardDecoration(context))
+
+        // On tablets, keep settings in a centered column like Quetta's sheet instead of edge to edge.
+        val widthDp = context.resources.configuration.screenWidthDp
+        if (widthDp > TABLET_COLUMN_DP) {
+            val sidePx = ((widthDp - TABLET_COLUMN_DP) / 2 * context.resources.displayMetrics.density).toInt()
+            list.setPadding(sidePx, list.paddingTop, sidePx, list.paddingBottom)
+            list.clipToPadding = false
+        }
         list.addOnChildAttachStateChangeListener(
             object : RecyclerView.OnChildAttachStateChangeListener {
                 override fun onChildViewAttachedToWindow(view: View) = styleRow(list, view)

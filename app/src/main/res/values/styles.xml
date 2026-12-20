@@ -715,7 +715,12 @@
     </style>
 
     <style name="PreferenceSectionHeader" parent="AcornHeadline8">
-        <item name="android:textColor">?colorOnSurface</item>
+        <!-- Subzero: small uppercase grey section headers, like Quetta -->
+        <item name="android:textColor">?colorOnSurfaceVariant</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textStyle">normal</item>
     </style>
 
     <style name="EngineTextField" parent="TextAppearance.AppCompat">

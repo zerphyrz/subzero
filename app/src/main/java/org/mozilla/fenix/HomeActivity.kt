@@ -565,6 +565,11 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
 
         components.settings.seedOnboardingCompletedTimestampForDebugIfNeeded()
 
+        // Subzero: no onboarding flow, go straight to the browser.
+        if (!components.fenixOnboarding.userHasBeenOnboarded()) {
+            components.fenixOnboarding.finish()
+        }
+
         val shouldShowOnboarding =
             !intent.isAllowedDuringOnboardingIntent(packageName) &&
                 with(components) {

@@ -41,7 +41,7 @@ enum class SubzeroBackground(
     val outlineVariant: Long,
     val styleRes: Int,
 ) {
-    QUETTA("quetta", "Quetta Dark", 0xFF141414, 0xFF000000, 0xFF1A1A1A, 0xFF1E1E1E, 0xFF262626, 0xFF2E2E2E, 0xFF333333, R.style.SubzeroBackground_Quetta),
+    CHARCOAL("charcoal", "Charcoal", 0xFF141414, 0xFF000000, 0xFF1A1A1A, 0xFF1E1E1E, 0xFF262626, 0xFF2E2E2E, 0xFF333333, R.style.SubzeroBackground_Charcoal),
     AMOLED("amoled", "AMOLED Black", 0xFF000000, 0xFF000000, 0xFF0D0D0D, 0xFF121212, 0xFF1C1C1C, 0xFF262626, 0xFF2A2A2A, R.style.SubzeroBackground_Amoled),
     GRAPHITE("graphite", "Graphite", 0xFF202124, 0xFF17181A, 0xFF1C1D20, 0xFF26272A, 0xFF2F3034, 0xFF3A3B3F, 0xFF44464A, R.style.SubzeroBackground_Graphite),
     MIDNIGHT("midnight", "Midnight", 0xFF0E1320, 0xFF090D17, 0xFF121828, 0xFF161D2F, 0xFF1E2740, 0xFF27314D, 0xFF2F3A58, R.style.SubzeroBackground_Midnight),
@@ -51,7 +51,7 @@ enum class SubzeroBackground(
     ;
 
     companion object {
-        val DEFAULT = QUETTA
+        val DEFAULT = CHARCOAL
         fun fromKey(key: String?) = entries.firstOrNull { it.key == key } ?: DEFAULT
     }
 }

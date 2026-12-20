@@ -310,7 +310,7 @@ class Settings(
     var showPrivacyReportFeature by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_privacy_report),
-            default = { homescreenSections[HomeScreenSection.PRIVACY_REPORT] == true },
+            default = { false }, // Subzero: clean start page
         )
 
     /** Indicates whether or not the privacy report should be shown in the tab manager. */
@@ -1654,7 +1654,7 @@ class Settings(
     var shouldUseBottomToolbar by
         booleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_toolbar_bottom),
-            default = true,
+            default = false, // Subzero: address bar on top, like Quetta
             persistDefaultIfNotExists = true,
         )
 
