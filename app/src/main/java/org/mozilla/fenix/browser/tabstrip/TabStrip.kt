@@ -368,7 +368,7 @@ private fun TabsList(
                     )
                     .selectableGroup(),
             state = listState,
-            contentPadding = PaddingValues(start = tabStripListContentStartPadding),
+            contentPadding = PaddingValues(start = tabStripListContentStartPadding, end = subzeroTabFlareRadius),
         ) {
             itemsIndexed(
                 items = state.tabs,

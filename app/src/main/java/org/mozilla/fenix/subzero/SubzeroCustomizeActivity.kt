@@ -39,10 +39,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -66,7 +69,7 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.NormalTheme)
-        theme.applyStyle(subzero.accent.styleRes, true)
+        theme.applyStyle(subzero.accentFor(isPrivate = false).styleRes, true)
         if (isNight()) theme.applyStyle(subzero.background.styleRes, true)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -202,10 +205,19 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
 
                 SectionTitle("ACCENT COLOR")
                 Group {
-                    AccentPicker(selected = prefs.accent) {
-                        prefs.accent = it
-                        onChanged()
-                    }
+                    AccentPicker(
+                        selected = prefs.accent,
+                        custom = prefs.customAccent,
+                        onPick = {
+                            prefs.accent = it
+                            prefs.customAccent = null
+                            onChanged()
+                        },
+                        onCustom = {
+                            prefs.customAccent = it
+                            onChanged()
+                        },
+                    )
                 }
 
                 SectionTitle("DARK BACKGROUND")
@@ -232,10 +244,19 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
                             fontSize = 13.sp,
                             modifier = Modifier.padding(start = 18.dp, top = 8.dp),
                         )
-                        AccentPicker(selected = prefs.privateAccent) {
-                            prefs.privateAccent = it
-                            onChanged()
-                        }
+                        AccentPicker(
+                            selected = prefs.privateAccent,
+                            custom = prefs.privateCustomAccent,
+                            onPick = {
+                                prefs.privateAccent = it
+                                prefs.privateCustomAccent = null
+                                onChanged()
+                            },
+                            onCustom = {
+                                prefs.privateCustomAccent = it
+                                onChanged()
+                            },
+                        )
                         Text(
                             "Private background",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -321,36 +342,77 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
 
     @OptIn(ExperimentalLayoutApi::class)
     @Composable
-    private fun AccentPicker(selected: SubzeroAccent, onPick: (SubzeroAccent) -> Unit) {
+    private fun AccentPicker(
+        selected: SubzeroAccent,
+        custom: Long?,
+        onPick: (SubzeroAccent) -> Unit,
+        onCustom: (Long) -> Unit,
+    ) {
+        var showPicker by remember { mutableStateOf(false) }
         FlowRow(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SubzeroAccent.entries.forEach { accent ->
-                val isSelected = accent == selected
+                AccentSwatch(isSelected = custom == null && accent == selected, onClick = { onPick(accent) }) {
+                    Box(Modifier.fillMaxSize().background(Color(accent.color)))
+                }
+            }
+            // Custom color: a rainbow swatch that opens the color picker.
+            AccentSwatch(isSelected = custom != null, onClick = { showPicker = true }) {
                 Box(
-                    modifier =
-                        Modifier.size(44.dp)
+                    Modifier.fillMaxSize().background(Brush.sweepGradient(subzeroHueColors())),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        Modifier.size(24.dp)
                             .clip(CircleShape)
-                            .border(
-                                width = if (isSelected) 3.dp else 0.dp,
-                                color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
-                                shape = CircleShape,
-                            )
-                            .padding(if (isSelected) 5.dp else 0.dp)
-                            .clip(CircleShape)
-                            .background(Color(accent.color))
-                            .clickable { onPick(accent) }
-                )
+                            .background(if (custom != null) Color(custom) else MaterialTheme.colorScheme.surfaceContainerHigh),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (custom == null) {
+                            Text("+", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
             }
         }
         Text(
-            selected.label,
+            if (custom != null) "Custom  ${subzeroHex(custom)}" else selected.label,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp,
             modifier = Modifier.padding(start = 16.dp, bottom = 10.dp),
         )
+        if (showPicker) {
+            SubzeroColorPickerDialog(
+                initial = custom ?: selected.color,
+                onDismiss = { showPicker = false },
+                onPick = {
+                    showPicker = false
+                    onCustom(it)
+                },
+            )
+        }
+    }
+
+    @Composable
+    private fun AccentSwatch(isSelected: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
+        Box(
+            modifier =
+                Modifier.size(44.dp)
+                    .clip(CircleShape)
+                    .border(
+                        width = if (isSelected) 3.dp else 0.dp,
+                        color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
+                        shape = CircleShape,
+                    )
+                    .padding(if (isSelected) 5.dp else 0.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onClick)
+        ) {
+            content()
+        }
     }
 
     @OptIn(ExperimentalLayoutApi::class)

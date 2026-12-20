@@ -2391,7 +2391,8 @@ class Settings(
     var isDynamicToolbarEnabled by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_dynamic_toolbar),
-            default = true,
+            // Subzero: like Quetta, the tab strip and toolbar stay put while scrolling (use fullscreen to hide them).
+            default = false,
         )
 
     var useNewDynamicToolbarBehaviour by
@@ -2764,7 +2765,8 @@ class Settings(
     var enableHomepageAsNewTab by
         booleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_enable_homepage_as_new_tab),
-            default = { FxNimbus.features.homepageAsNewTab.value().enabled },
+            // Subzero: a new page is a real "Zero" tab in the tab strip, like Quetta.
+            default = { true },
         )
 
     /** Indicates if the Homepage Search Bar is enabled. */

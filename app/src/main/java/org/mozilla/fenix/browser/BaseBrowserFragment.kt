@@ -1629,8 +1629,8 @@ abstract class BaseBrowserFragment :
         binding.browserLayout.addView(
             overlay,
             CoordinatorLayout.LayoutParams(
-                    CoordinatorLayout.LayoutParams.WRAP_CONTENT,
-                    CoordinatorLayout.LayoutParams.WRAP_CONTENT,
+                    CoordinatorLayout.LayoutParams.MATCH_PARENT,
+                    CoordinatorLayout.LayoutParams.MATCH_PARENT,
                 )
                 .apply { gravity = Gravity.BOTTOM or Gravity.END },
         )

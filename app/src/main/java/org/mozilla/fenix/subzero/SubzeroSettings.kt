@@ -21,6 +21,11 @@ class SubzeroSettings private constructor(private val prefs: SharedPreferences) 
         get() = SubzeroAccent.fromKey(prefs.getString(KEY_ACCENT, null))
         set(value) = prefs.edit { putString(KEY_ACCENT, value.key) }
 
+    /** Custom accent color (ARGB) chosen with the color picker, or null when a preset [accent] is used. */
+    var customAccent: Long?
+        get() = if (prefs.contains(KEY_CUSTOM_ACCENT)) prefs.getLong(KEY_CUSTOM_ACCENT, 0L) else null
+        set(value) = prefs.edit { if (value == null) remove(KEY_CUSTOM_ACCENT) else putLong(KEY_CUSTOM_ACCENT, value) }
+
     /** Background / surface style used while the dark theme is active. */
     var background: SubzeroBackground
         get() = SubzeroBackground.fromKey(prefs.getString(KEY_BACKGROUND, null))
@@ -39,6 +44,14 @@ class SubzeroSettings private constructor(private val prefs: SharedPreferences) 
     var privateAccent: SubzeroAccent
         get() = SubzeroAccent.fromKey(prefs.getString(KEY_PRIVATE_ACCENT, SubzeroAccent.PURPLE.key))
         set(value) = prefs.edit { putString(KEY_PRIVATE_ACCENT, value.key) }
+
+    /** Custom accent for private tabs, or null when the preset [privateAccent] is used. */
+    var privateCustomAccent: Long?
+        get() = if (prefs.contains(KEY_PRIVATE_CUSTOM_ACCENT)) prefs.getLong(KEY_PRIVATE_CUSTOM_ACCENT, 0L) else null
+        set(value) =
+            prefs.edit {
+                if (value == null) remove(KEY_PRIVATE_CUSTOM_ACCENT) else putLong(KEY_PRIVATE_CUSTOM_ACCENT, value)
+            }
 
     /** Background used in private tabs when [privateUsesNormalTheme] is off. */
     var privateBackground: SubzeroBackground
@@ -60,8 +73,13 @@ class SubzeroSettings private constructor(private val prefs: SharedPreferences) 
         get() = prefs.getInt(KEY_THEME_VERSION, 0)
         set(value) = prefs.edit { putInt(KEY_THEME_VERSION, value) }
 
-    /** Accent for the given browsing mode. */
-    fun accentFor(isPrivate: Boolean) = if (isPrivate && !privateUsesNormalTheme) privateAccent else accent
+    /** The effective accent color (preset or custom) for the given browsing mode. */
+    fun accentFor(isPrivate: Boolean): SubzeroAccentColor =
+        if (isPrivate && !privateUsesNormalTheme) {
+            SubzeroAccentColor.of(privateAccent, privateCustomAccent)
+        } else {
+            SubzeroAccentColor.of(accent, customAccent)
+        }
 
     /** Background for the given browsing mode. */
     fun backgroundFor(isPrivate: Boolean) =
@@ -70,6 +88,8 @@ class SubzeroSettings private constructor(private val prefs: SharedPreferences) 
     companion object {
         private const val FILE = "subzero_preferences"
         private const val KEY_ACCENT = "accent"
+        private const val KEY_CUSTOM_ACCENT = "custom_accent"
+        private const val KEY_PRIVATE_CUSTOM_ACCENT = "private_custom_accent"
         private const val KEY_BACKGROUND = "background"
         private const val KEY_PRIVATE_SAME = "private_same_as_normal"
         private const val KEY_PRIVATE_ACCENT = "private_accent"
@@ -96,3 +116,40 @@ class SubzeroSettings private constructor(private val prefs: SharedPreferences) 
 /** Shortcut to [SubzeroSettings.get]. */
 val Context.subzero: SubzeroSettings
     get() = SubzeroSettings.get(this)
+
+/** A resolved accent color: either one of the [SubzeroAccent] presets or a custom color. */
+data class SubzeroAccentColor(val color: Long, val onColor: Long, val styleRes: Int) {
+    companion object {
+        private const val LUMINANCE_THRESHOLD = 0.55
+        private const val DARK_ON_COLOR = 0xFF1A1A1AL
+        private const val LIGHT_ON_COLOR = 0xFFFFFFFFL
+
+        /** Resolves [custom] if set, otherwise [preset]. */
+        fun of(preset: SubzeroAccent, custom: Long?): SubzeroAccentColor {
+            if (custom == null) return SubzeroAccentColor(preset.color, preset.onColor, preset.styleRes)
+            return SubzeroAccentColor(
+                color = custom,
+                onColor = if (luminance(custom) > LUMINANCE_THRESHOLD) DARK_ON_COLOR else LIGHT_ON_COLOR,
+                // Classic (non-Compose) screens can only use the prebuilt styles, so they get the closest preset.
+                styleRes = nearestPreset(custom).styleRes,
+            )
+        }
+
+        private fun channels(argb: Long) =
+            Triple(((argb shr 16) and 0xFF).toInt(), ((argb shr 8) and 0xFF).toInt(), (argb and 0xFF).toInt())
+
+        private fun luminance(argb: Long): Double {
+            val (r, g, b) = channels(argb)
+            return (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+        }
+
+        /** The preset closest to [argb], used where only prebuilt XML styles can be applied. */
+        fun nearestPreset(argb: Long): SubzeroAccent {
+            val (r, g, b) = channels(argb)
+            return SubzeroAccent.entries.minBy { preset ->
+                val (pr, pg, pb) = channels(preset.color)
+                (r - pr) * (r - pr) + (g - pg) * (g - pg) + (b - pb) * (b - pb)
+            }
+        }
+    }
+}

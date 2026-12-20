@@ -4,27 +4,18 @@
 
 package org.mozilla.fenix.subzero
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,13 +31,22 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import org.mozilla.fenix.R
 import kotlin.math.abs
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 
 private const val SWIPE_UP_THRESHOLD_DP = 36
 private const val SWIPE_DIRECTION_RATIO = 1.5f
-private const val HINT_DURATION_MS = 3_000L
 private const val EXIT_BUTTON_IDLE_ALPHA = 0.7f
 
 /**
@@ -78,43 +78,49 @@ fun Modifier.subzeroSwipeUp(
 }
 
 /**
- * The small "exit fullscreen" button shown in the bottom end corner while browsing in Subzero's fullscreen mode,
- * with a "Tap to exit the fullscreen mode" hint for the first few seconds.
+ * The small "exit fullscreen" button shown while browsing in Subzero's fullscreen mode. It starts in the bottom end
+ * corner and can be dragged anywhere on screen; a tap exits fullscreen.
  */
 @Composable
 fun SubzeroFullscreenExitButton(onExit: () -> Unit) {
-    var showHint by remember { mutableStateOf(true) }
-    LaunchedEffect(Unit) {
-        delay(HINT_DURATION_MS)
-        showHint = false
-    }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    var parentSize by remember { mutableStateOf(IntSize.Zero) }
+    var buttonBounds by remember { mutableStateOf(Rect.Zero) }
 
-    Row(
-        modifier = Modifier.navigationBarsPadding().padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .onSizeChanged { parentSize = it },
+        contentAlignment = Alignment.BottomEnd,
     ) {
-        AnimatedVisibility(visible = showHint, enter = fadeIn(), exit = fadeOut()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(R.string.subzero_exit_fullscreen_hint),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier =
-                        Modifier.clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                            .clickable(onClick = onExit)
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-            }
-        }
-
         Box(
             modifier =
-                Modifier.size(44.dp)
-                    .alpha(if (showHint) 1f else EXIT_BUTTON_IDLE_ALPHA)
+                Modifier
+                    .navigationBarsPadding()
+                    .padding(16.dp)
+                    .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
+                    .onGloballyPositioned { buttonBounds = it.boundsInParent() }
+                    .size(44.dp)
+                    .alpha(EXIT_BUTTON_IDLE_ALPHA)
+                    .shadow(4.dp, RoundedCornerShape(14.dp))
                     .clip(RoundedCornerShape(14.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, drag ->
+                            change.consume()
+                            // Keep the whole button on screen.
+                            val minX = offset.x - buttonBounds.left
+                            val maxX = offset.x + (parentSize.width - buttonBounds.right)
+                            val minY = offset.y - buttonBounds.top
+                            val maxY = offset.y + (parentSize.height - buttonBounds.bottom)
+                            offset =
+                                Offset(
+                                    (offset.x + drag.x).coerceIn(minX, maxOf(minX, maxX)),
+                                    (offset.y + drag.y).coerceIn(minY, maxOf(minY, maxY)),
+                                )
+                        }
+                    }
                     .clickable(onClick = onExit),
             contentAlignment = Alignment.Center,
         ) {
