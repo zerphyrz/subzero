@@ -46,6 +46,7 @@ import mozilla.components.compose.browser.toolbar.store.ToolbarGravity.Top
 import mozilla.components.compose.browser.toolbar.ui.BrowserToolbarQuery
 import mozilla.components.lib.state.ext.observeAsComposableState
 import mozilla.components.support.ktx.util.URLStringUtils
+import org.mozilla.fenix.subzero.SubzeroEditingToolbar
 import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.browsingmode.BrowsingModeManager
 import org.mozilla.fenix.components.AppStore
@@ -220,11 +221,13 @@ internal class HomeToolbarComposable(
                             )
                     ),
             ) {
-                BrowserToolbar(
-                    store = toolbarStore,
-                    browserActionsColor = wallpaperTextColor,
-                    showDivider = false,
-                )
+                SubzeroEditingToolbar(store = toolbarStore) {
+                    BrowserToolbar(
+                        store = toolbarStore,
+                        browserActionsColor = wallpaperTextColor,
+                        showDivider = false,
+                    )
+                }
             }
         }
     }

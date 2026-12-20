@@ -8,4 +8,5 @@
     <string name="subzero_adblock_summary" translatable="false">Block ads and trackers on every site</string>
     <string name="subzero_close_other_tabs" translatable="false">Close other tabs</string>
     <string name="subzero_close_tabs_tray" translatable="false">Close tabs</string>
+    <string name="subzero_exit_fullscreen_hint" translatable="false">Tap to exit the fullscreen mode</string>
 </resources>

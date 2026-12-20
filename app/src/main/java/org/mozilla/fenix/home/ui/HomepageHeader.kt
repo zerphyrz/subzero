@@ -6,6 +6,8 @@ package org.mozilla.fenix.home.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,6 +52,9 @@ import org.mozilla.fenix.wallpapers.WallpaperTheme
  * @param browsingModeChanged Callback for when the browsing mode is toggled.
  * @param onStoriesTapped Callback for when the stories button is tapped.
  */
+private const val SUBZERO_SHOW_WORDMARK = false
+private val SUBZERO_HEADER_SPACE = 56.dp
+
 @Composable
 fun HomepageHeader(
     browsingMode: BrowsingMode,
@@ -104,8 +109,11 @@ fun HomepageHeader(
             }
         }
 
-        if (!browsingMode.isPrivate) {
+        // Subzero: Quetta's start page has no logo, just the shortcuts.
+        if (!browsingMode.isPrivate && SUBZERO_SHOW_WORDMARK) {
             WordmarkAndLogo(wordmarkTextColor = wordmarkTextColor)
+        } else if (!browsingMode.isPrivate) {
+            Spacer(modifier = Modifier.height(SUBZERO_HEADER_SPACE))
         }
     }
 }

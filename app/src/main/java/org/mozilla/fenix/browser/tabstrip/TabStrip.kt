@@ -63,6 +63,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.text.BidiFormatter
 import kotlinx.coroutines.flow.map
@@ -99,8 +103,38 @@ private val maxTabStripItemWidth = 280.dp
 private val tabItemHeight = 38.dp
 private val spaceBetweenTabs = 2.dp
 
-/** Subzero: Quetta-style tabs have rounded top corners and sit flush on the toolbar. */
-private val subzeroTabShape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+/**
+ * Subzero: Quetta-style selected tab. Below its rounded top corners the tab flares out with concave curves at the
+ * bottom so it flows smoothly into the toolbar.
+ */
+private fun Modifier.subzeroTabFlares(enabled: Boolean, color: Color, radius: Dp): Modifier {
+    if (!enabled) return this
+    return drawBehind {
+        val f = radius.toPx()
+        val w = size.width
+        val h = size.height
+        val left =
+            Path().apply {
+                moveTo(-f, h)
+                quadraticTo(0f, h, 0f, h - f)
+                lineTo(0f, h)
+                close()
+            }
+        val right =
+            Path().apply {
+                moveTo(w + f, h)
+                quadraticTo(w, h, w, h - f)
+                lineTo(w, h)
+                close()
+            }
+        drawPath(left, color)
+        drawPath(right, color)
+    }
+}
+
+private val subzeroTabFlareRadius = 10.dp
+
+private val subzeroTabShape: Shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
 private val tabStripListContentStartPadding = 8.dp
 private val titleFadeWidth = 16.dp
 
@@ -417,7 +451,10 @@ private fun TabItem(
     val closeTabLabel = stringResource(R.string.close_tab)
 
     TabStripCard(
-        modifier = modifier.height(tabItemHeight),
+        modifier =
+            modifier
+                .subzeroTabFlares(enabled = state.isSelected, color = backgroundColor, radius = subzeroTabFlareRadius)
+                .height(tabItemHeight),
         backgroundColor = backgroundColor,
         border = null,
         shape = subzeroTabShape,

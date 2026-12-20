@@ -649,7 +649,8 @@ class Settings(
     var allowScreenshotsInPrivateMode by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_allow_screenshots_in_private_mode),
-            default = false,
+            // Subzero: screenshots are allowed in private tabs unless turned off in settings.
+            default = true,
         )
 
     var allowScreenCaptureInSecureScreens by

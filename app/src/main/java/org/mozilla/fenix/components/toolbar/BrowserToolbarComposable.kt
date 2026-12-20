@@ -49,6 +49,8 @@ import mozilla.components.support.utils.keyboardAsState
 import mozilla.components.ui.widgets.behavior.DependencyGravity
 import mozilla.components.ui.widgets.behavior.EngineViewScrollingBehavior
 import mozilla.components.ui.widgets.behavior.EngineViewScrollingBehaviorFactory
+import org.mozilla.fenix.subzero.SubzeroEditingToolbar
+import org.mozilla.fenix.subzero.subzeroSwipeUp
 import org.mozilla.fenix.browser.store.BrowserScreenStore
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.appstate.AppAction.SearchAction.SearchEnded
@@ -89,6 +91,7 @@ class BrowserToolbarComposable(
     private val tabGroupsStripContent: @Composable () -> Unit,
     private val searchSuggestionsContent: @Composable (Modifier) -> Unit,
     private val navigationBarContent: (@Composable () -> Unit)?,
+    private val onSubzeroSwipeUp: (() -> Unit)? = null,
 ) : ScrollableToolbar {
     init {
         if (!settings.shouldUseMinimalBottomToolbarWhenEnteringText) {
@@ -168,17 +171,28 @@ class BrowserToolbarComposable(
                     MaterialTheme(colorScheme = colorScheme) {
                         when (!shouldUseBottomToolbar) {
                             true ->
-                                Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
+                                Column(
+                                    modifier =
+                                        Modifier.fillMaxWidth()
+                                            .wrapContentHeight()
+                                            // Subzero: drag the toolbar up to browse in fullscreen, like Quetta.
+                                            .subzeroSwipeUp(
+                                                enabled = onSubzeroSwipeUp != null && !isSearching,
+                                                onSwipeUp = { onSubzeroSwipeUp?.invoke() },
+                                            )
+                                ) {
                                     if (shouldShowTabStripAtTop) {
                                         tabStripContent()
                                     }
-                                    BrowserToolbar(
-                                        store = toolbarStore,
-                                        cfr = toolbarCFR,
-                                        useMinimalBottomToolbarWhenEnteringText =
-                                            settings.shouldUseMinimalBottomToolbarWhenEnteringText,
-                                        showDivider = customTabSession != null,
-                                    )
+                                    SubzeroEditingToolbar(store = toolbarStore) {
+                                        BrowserToolbar(
+                                            store = toolbarStore,
+                                            cfr = toolbarCFR,
+                                            useMinimalBottomToolbarWhenEnteringText =
+                                                settings.shouldUseMinimalBottomToolbarWhenEnteringText,
+                                            showDivider = customTabSession != null,
+                                        )
+                                    }
                                     if (customTabSession == null) {
                                         searchSuggestionsContent(Modifier.weight(1f))
                                     }

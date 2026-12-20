@@ -1105,7 +1105,8 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
     @Composable
     private fun TabStrip() {
         val isSearchActive = requireComponents.appStore.observeAsComposableState { it.searchState.isSearchActive }.value
-        if (isSearchActive) return
+        // Subzero: like Quetta, the top tab strip stays visible while typing in the address bar.
+        if (isSearchActive && !requireComponents.settings.shouldShowTabStripAtTop) return
 
         // Tabs will not be shown as selected on the homepage when Homepage as a New Tab is not
         // enabled.
