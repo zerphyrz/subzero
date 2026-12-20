@@ -7,9 +7,9 @@
 -->
 
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <!-- App name for private browsing mode. %s is the name of the app (for example "Firefox"). -->
+  <!-- App name for private browsing mode. %s is the name of the app (for example "Subzero"). -->
   <string name="app_name_private_5">Privāts %s</string>
-  <!-- App name for private browsing mode. %s is the name of the app (for example "Firefox"). -->
+  <!-- App name for private browsing mode. %s is the name of the app (for example "Subzero"). -->
   <string name="app_name_private_4">%s (Privāts)</string>
   <!--
     Home Fragment
@@ -37,7 +37,7 @@
   <string name="application_search_hint">Ievadiet meklējamos vārdus</string>
   <!-- The header text displayed on the private tabs page when no private tabs are open -->
   <string name="tab_manager_empty_private_tabs_page_header">Privātā pārlūkošana</string>
-  <!-- The supplementary text displayed on the private tabs page when no private tabs are open. %1$s is the name of the app (for example "Firefox") -->
+  <!-- The supplementary text displayed on the private tabs page when no private tabs are open. %1$s is the name of the app (for example "Subzero") -->
   <string name="tab_manager_empty_private_tabs_page_description">%1$s neatcerēsies jūsu vēsturi vai sīkdatnes, taču tiks saglabātas jaunas grāmatzīmes.</string>
   <!-- The header text displayed on the normal tabs page when no normal tabs are open -->
   <string name="tab_manager_empty_normal_tabs_page_header">Izveidojiet jaunu cilni, lai sāktu meklēšanu</string>
@@ -122,7 +122,7 @@
   <string name="browser_menu_add_to_tab_group">Pievienot kopai</string>
   <!-- Browser menu label for moving a tab to a tab group -->
   <string name="browser_menu_move_to_tab_group">Pārvietot uz kopu</string>
-  <!-- Button in the banner prompting the user to set Firefox as their default browser (tapping it sets the app as default browser on the device) -->
+  <!-- Button in the banner prompting the user to set Subzero as their default browser (tapping it sets the app as default browser on the device) -->
   <string name="browser_menu_default_banner_button">Padarīt par noklusējuma</string>
   <!-- Title text in a banner displayed within the menu to promote the customize menu feature. -->
   <string name="browser_menu_customize_banner_title">Izvēlne, kas Tev der</string>
@@ -158,7 +158,7 @@
   <string name="search_suggestions_onboarding_allow_button">Atļaut</string>
   <!-- Search suggestion onboarding hint title text -->
   <string name="search_suggestions_onboarding_title">Atļaut meklēšanas ieteikumus privātajās sesijās?</string>
-  <!-- Search suggestion onboarding hint description text, %s is the name of the app (for example "Firefox"). -->
+  <!-- Search suggestion onboarding hint description text, %s is the name of the app (for example "Subzero"). -->
   <string name="search_suggestions_onboarding_text">%s kopīgos visu adreses joslā ievadīto ar noklusējuma meklētāju.</string>
   <!-- Search engine suggestion title text. %s is the name of the suggested engine. -->
   <string name="search_engine_suggestions_title">Meklēt %s</string>
@@ -169,29 +169,29 @@
     %s is the search engine name (for example: DuckDuckGo).
   -->
   <string name="search_engine_icon_content_description_1">Meklētājs: %s</string>
-  <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Firefox" should NOT be translated. -->
-  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Palīdziet mums uzlabot Firefox</string>
+  <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Subzero" should NOT be translated. -->
+  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Palīdziet mums uzlabot Subzero</string>
   <!-- Learn more link for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_learn_more_2">Uzzināt vairāk</string>
-  <!-- Body text for the startup crash page. %s is the name of the app (for example "Firefox") -->
+  <!-- Body text for the startup crash page. %s is the name of the app (for example "Subzero") -->
   <string name="startup_crash_body">Atverot %s, radās problēma.\n\nAvārijas ziņojuma nosūtīšana palīdz mums diagnosticēt un novērst problēmas ar pārlūkprogrammu. Ziņojumos var būt ietverti personas vai sensitīvi dati.</string>
-  <string name="onboarding_preferences_dialog_usage_data_description_2" tools:ignore="BrandUsage">Dati par jūsu ierīci, aparatūras konfigurāciju un to, kā jūs izmantojat Firefox, palīdz uzlabot funkcijas, veiktspēju un stabilitāti ikvienam.</string>
+  <string name="onboarding_preferences_dialog_usage_data_description_2" tools:ignore="BrandUsage">Dati par jūsu ierīci, aparatūras konfigurāciju un to, kā jūs izmantojat Subzero, palīdz uzlabot funkcijas, veiktspēju un stabilitāti ikvienam.</string>
   <string name="onboarding_preferences_dialog_usage_data_learn_more_2">Uzzināt vairāk</string>
   <!-- Terms of use (ToU) second subheader. -->
   <string name="onboarding_redesign_tou_subheader_two" tools:ignore="UnusedResources">Automātiska aizsardzība pret izsekošanu</string>
   <!--
-    Terms of use (ToU) third body text. 'Firefox' and 'Mozilla' are intentionally hardcoded.
+    Terms of use (ToU) third body text. 'Subzero' and 'Mozilla' are intentionally hardcoded.
     %1$s is replaced by an active link using onboarding_redesign_tou_body_three_link_text as text (“Manage Settings”).
   -->
-  <string name="onboarding_redesign_tou_body_three" tools:ignore="BrandUsage,UnusedResources">Lai palīdzētu uzlabot pārlūku, Firefox nosūta diagnostikas un mijiedarbības datus Mozilla. %1$s</string>
+  <string name="onboarding_redesign_tou_body_three" tools:ignore="BrandUsage,UnusedResources">Lai palīdzētu uzlabot pārlūku, Subzero nosūta diagnostikas un mijiedarbības datus Mozilla. %1$s</string>
   <!-- Used as text for the link in onboarding_redesign_tou_body_three. -->
   <string name="onboarding_redesign_tou_body_three_link_text" tools:ignore="UnusedResources">Pārvaldīt iestatījumus</string>
   <!-- Terms of use (ToU) onboarding page continue button label. -->
   <string name="onboarding_redesign_tou_agree_and_continue_button_label" tools:ignore="UnusedResources">Turpināt</string>
   <!-- Onboarding label for 'Continue' button. -->
   <string name="onboarding_redesign_continue_button" tools:ignore="UnusedResources">Turpināt</string>
-  <!-- Marketing onboarding page title. 'Firefox' is intentionally hardcoded. -->
-  <string name="onboarding_marketing_redesign_title" tools:ignore="BrandUsage">Palīdziet mums attīstīt Firefox</string>
+  <!-- Marketing onboarding page title. 'Subzero' is intentionally hardcoded. -->
+  <string name="onboarding_marketing_redesign_title" tools:ignore="BrandUsage">Palīdziet mums attīstīt Subzero</string>
   <!-- Set to default browser onboarding redesign title. -->
   <string name="onboarding_redesign_set_default_browser_title" tools:ignore="UnusedResources">Iegūsti automātisku aizsardzību pret izsekošanu pēc noklusējuma</string>
   <!-- Set to default browser onboarding redesign body. -->
@@ -203,17 +203,17 @@
   <!-- "Skip" onboarding button. -->
   <string name="nova_onboarding_skip_button">Izlaist</string>
   <!--
-    Terms of use (ToU) onboarding body line three. 'Firefox' and 'Mozilla' are intentionally hardcoded.
+    Terms of use (ToU) onboarding body line three. 'Subzero' and 'Mozilla' are intentionally hardcoded.
     %1$s is replaced by an active link, using nova_onboarding_tou_body_line_3_link_text as text (“Manage Settings”).
   -->
-  <string name="nova_onboarding_tou_body_line_3" tools:ignore="BrandUsage">Lai palīdzētu uzlabot pārlūku, Firefox nosūta diagnostikas un mijiedarbības datus Mozilla. %1$s</string>
+  <string name="nova_onboarding_tou_body_line_3" tools:ignore="BrandUsage">Lai palīdzētu uzlabot pārlūku, Subzero nosūta diagnostikas un mijiedarbības datus Mozilla. %1$s</string>
   <!-- Terms of use (ToU) onboarding body line three link text for nova_onboarding_tou_body_line_3. -->
   <string name="nova_onboarding_tou_body_line_3_link_text">Pārvaldīt iestatījumus</string>
   <!-- "Set to default" onboarding title. -->
   <string name="nova_onboarding_set_to_default_title_2">Atveriet visas savas saites ar iebūvēto privātumu</string>
   <!-- "Set to default" onboarding button. -->
   <string name="nova_onboarding_set_to_default_button">Iestatīt kā noklusējuma pārlūku</string>
-  <!-- Title of onboarding pairing card. Displayed when installing Firefox for Android by using a pairing link from Firefox for Desktop. "Scan" refers to scanning the QR code displayed on the computer. -->
+  <!-- Title of onboarding pairing card. Displayed when installing Subzero for Android by using a pairing link from Subzero for Desktop. "Scan" refers to scanning the QR code displayed on the computer. -->
   <string name="nova_onboarding_sync_pairing_title">Jānolasa, lai pabeigtu savienošanu pārī ar datoru</string>
   <!-- Body of the onboarding pairing card. Provides troubleshooting instructions when the QR code is not being displayed on the pairing computer. The "firefox.com/pair" URL should not be translated or edited. Bold tags should be preserved. -->
   <string name="nova_onboarding_sync_pairing_body"><![CDATA[Nav kvadrātkoda? Datorā jādodas uz <b>firefox.com/pair</b>.]]></string>
@@ -223,8 +223,8 @@
   <string name="nova_onboarding_sync_pairing_email_button">Pieteikties ar e-pasta adresi</string>
   <!-- Marketing onboarding title. -->
   <string name="nova_onboarding_marketing_title">Palīdziet mums veidot labāku internetu</string>
-  <!-- Marketing onboarding body. 'Firefox' and 'Mozilla' are intentionally hardcoded. -->
-  <string name="nova_onboarding_marketing_body_3" tools:ignore="BrandUsage,UnusedResources">Jūs varat palīdzēt mums sasniegt vairāk cilvēku, ļaujot Mozilla informēt kanālus, kuros mēs reklamējam Firefox, ka esat Firefox lietotājs.</string>
+  <!-- Marketing onboarding body. 'Subzero' and 'Mozilla' are intentionally hardcoded. -->
+  <string name="nova_onboarding_marketing_body_3" tools:ignore="BrandUsage,UnusedResources">Jūs varat palīdzēt mums sasniegt vairāk cilvēku, ļaujot Mozilla informēt kanālus, kuros mēs reklamējam Subzero, ka esat Subzero lietotājs.</string>
   <!-- Marketing onboarding body link text. -->
   <string name="nova_onboarding_marketing_body_link_text_1">Uzzināt vairāk</string>
   <!-- Text preview for smaller sized widgets -->
@@ -243,7 +243,7 @@
   <string name="preferences_search">Meklēt</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">Meklētāji</string>
-  <!-- Settings item that adds the Firefox search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
+  <!-- Settings item that adds the Subzero search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
   <string name="preferences_search_widget_in_home_screen">Pievienot sākuma skatam meklēšanas logrīku</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">Ieteikumi no meklētājiem</string>
@@ -282,8 +282,8 @@
   <!-- Preference for account and sync settings -->
   <string name="preferences_account_and_sync_settings">Konts un vienādošana</string>
   <!--
-    Summary for preference to show sponsored Firefox Suggest search suggestions.
-    %1$s is the name of the app (for example "Firefox").
+    Summary for preference to show sponsored Subzero Suggest search suggestions.
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="preferences_show_sponsored_suggestions_summary">Atbalsti %1$s ar apmaksātiem ieteikumiem, kas parādās laiku pa laikam</string>
   <!-- Snackbar action label shown when user shares a link -->
@@ -313,7 +313,7 @@
   <!--
     Add-on removal confirmation dialog
 
-    Title of confirmation dialog. Displayed when uninstalling an extension. %1$s is the name of the extension (for example: Firefox Relay).
+    Title of confirmation dialog. Displayed when uninstalling an extension. %1$s is the name of the extension (for example: Subzero Relay).
   -->
   <string name="addon_remove_dialog_title">Noņemt %1$s?</string>
   <!-- Body of confirmation dialog. Displayed when uninstalling an extension. -->
@@ -354,7 +354,7 @@
   <string name="preferences_enable_sync_summary_sync_enabled">Dati ir dublēti un pieejami vienādotajās ierīcēs.</string>
   <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is off. It explains where synced data comes from. -->
   <string name="preferences_enable_sync_summary_sync_disabled_2">Izmanto kontā saglabātos datus.</string>
-  <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is off. It explains where synced data comes from. %1$s is the Firefox brand name. -->
+  <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is off. It explains where synced data comes from. %1$s is the Subzero brand name. -->
   <string name="preferences_enable_sync_summary_sync_disabled">Izmanto kontā %1$s saglabātos datus.</string>
   <!-- Summary for the sync preference category. -->
   <string name="preferences_sync_category_summary">Pārvaldīt, kas tiek vienādots visās savienotājās ierīcēs</string>
@@ -613,7 +613,7 @@
   <!-- Text displayed when sync is offline and cannot be accessed -->
   <string name="sync_offline">Bezsaistē</string>
   <!-- The dialog text shown when additional devices are not available -->
-  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">Lai nosūtītu cilni, jāpiesakās Firefox vismaz vienā citā ierīcē.</string>
+  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">Lai nosūtītu cilni, jāpiesakās Subzero vismaz vienā citā ierīcē.</string>
   <!-- Confirmation dialog button -->
   <string name="sync_confirmation_button">Sapratu</string>
   <!-- Send tab to synced devices: Authentication error title - Message asking the user to re-authenticate -->
@@ -625,7 +625,7 @@
   <!-- Send tab to synced devices: Empty state title - Displayed when the user has no synced devices -->
   <string name="sync_send_tab_empty_state_title">Nav savienota neviena ierīce</string>
   <!-- Send tab to synced devices: Empty state message - Displayed when the user has no synced devices -->
-  <string name="sync_send_tab_empty_state_description" tools:ignore="BrandUsage">Lai nosūtītu cilni, jāpiesakās Firefox vismaz vienā citā ierīcē.</string>
+  <string name="sync_send_tab_empty_state_description" tools:ignore="BrandUsage">Lai nosūtītu cilni, jāpiesakās Subzero vismaz vienā citā ierīcē.</string>
   <!-- Send tab to synced devices: Empty state link - Displayed when the user has no synced devices -->
   <string name="sync_send_tab_empty_state_link">Uzzini, kā pievienot ierīci</string>
   <!-- Send tab to synced devices: Connectivity Error title -->
@@ -638,18 +638,18 @@
     Text shown in the notification that pops up to remind the user to set fenix as default browser.
     The app name is in the text, due to limitations with localizing Nimbus experiments
   -->
-  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">Padarīt Firefox par noklusējuma pārlūku</string>
+  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">Padarīt Subzero par noklusējuma pārlūku</string>
   <!--
     Privacy report notification
 
     Name of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app.
   -->
   <string name="notification_privacy_report_channel_name">Privātuma atskaite</string>
-  <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Firefox) -->
+  <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Subzero) -->
   <string name="notification_privacy_report_channel_description">%1$s parāda, cik izsekotāju tika aizturēti pārlūkošanas laikā.</string>
-  <!-- Body text for the weekly privacy report notification for when trackers have been blocked. %1$s is the app name (e.g. Firefox) -->
+  <!-- Body text for the weekly privacy report notification for when trackers have been blocked. %1$s is the app name (e.g. Subzero) -->
   <string name="notification_privacy_report_body_has_trackers">Turpini pārlūkot! %1$s turpinās aizturēt.</string>
-  <!-- Headline text of the weekly privacy report notification for when no trackers have been blocked. %1$s is the app name (e.g. Firefox) -->
+  <!-- Headline text of the weekly privacy report notification for when no trackers have been blocked. %1$s is the app name (e.g. Subzero) -->
   <string name="notification_privacy_report_headline_no_trackers">%1$s aiztur izsekotājus, kamēr Tu pārlūko. Tie būs redzami šeit.</string>
   <!-- Confirmation message displayed when user adds a page to a tab group. %1$s is the tab group's name. -->
   <string name="snackbar_tab_added_to_group">Pievienota “%1$s”</string>
@@ -661,7 +661,7 @@
   <string name="preference_accessibility_auto_size_summary">Fonta izmērs atbildīs Taviem Android iestatījumiem. Atspējot, lai šeit pārvaldītu fonta lielumu.</string>
   <!-- Title for the downloads item in Delete browsing data -->
   <string name="preferences_delete_browsing_data_downloads">Lejupielādes</string>
-  <!-- Dialog message to the user asking to delete browsing data. %s is the name of the app (for example "Firefox"). -->
+  <!-- Dialog message to the user asking to delete browsing data. %s is the name of the app (for example "Subzero"). -->
   <string name="delete_browsing_data_prompt_message_3">%s izdzēsīs atlasītos pārlūkošanas datus.</string>
   <!-- Text shown for settings option for sign with pairing -->
   <string name="sign_in_with_camera">Pieteikties ar kameru</string>
@@ -731,11 +731,11 @@
   <!-- Link text that opens additional information about the browser VPN -->
   <string name="ip_protection_learn_more">Uzzināt vairāk</string>
   <!--
-    Title for the VPN data reset upsell card that is shown when a user is using VPN without a Firefox account and their data gets refreshed.
+    Title for the VPN data reset upsell card that is shown when a user is using VPN without a Subzero account and their data gets refreshed.
     %1$s is the data limit in gigabytes that they are allowed to use without an account (e.g 50)
   -->
   <string name="ip_protection_settings_message_gpi_reset_upsell_title">%1$s GB no VPN, atjaunots un gatavs izmantošanai</string>
-  <!-- Message for the VPN data reset upsell card that is shown when a user is using VPN without a Firefox account, and their data gets refreshed. -->
+  <!-- Message for the VPN data reset upsell card that is shown when a user is using VPN without a Subzero account, and their data gets refreshed. -->
   <string name="ip_protection_settings_message_gpi_reset_upsell_message">Ieslēdz VPN papildu privātuma uzlabošanai bez maksas katru mēnesi!</string>
   <!-- Accessibility description for the button that closes promotional banners or messages on the VPN settings screen (without triggering any effect) -->
   <string name="ip_protection_settings_message_dismiss">Noraidīt</string>
@@ -764,7 +764,7 @@
     The body of the VPN onboarding card when the user qualifies for using VPN without signing in to a Mozilla account
     %1$d is the amount of free data in GB available without signing in (for example "5").
     %2$d is the amount of data in GB available after signing in (for example "50").
-    %3$s is a link using ip_protection_onboarding_body_link_promo (“Learn more”) as text. It links to a support article about VPN on Firefox.
+    %3$s is a link using ip_protection_onboarding_body_link_promo (“Learn more”) as text. It links to a support article about VPN on Subzero.
   -->
   <string name="ip_protection_onboarding_body_no_fxa">Ieslēdz, lai padarītu pārlūkošanu privātāku un grūtāk izsekojamu! Izmēģini to ar %1$d GB bezmaksas datiem vai piesakies, lai iegūtu %2$d GB! %3$s</string>
   <!-- Used as text for a link in ip_protection_onboarding_body. Make sure to adapt capitalization if the link is in the middle of the sentence. -->
@@ -779,7 +779,7 @@
   <string name="preferences_credit_cards_2">Maksājumu veidi</string>
   <!-- Preference for saving the security codes of credit cards. -->
   <string name="preferences_credit_cards_save_security_codes">Saglabāt drošības kodus</string>
-  <!-- Preference summary for saving the security codes of credit cards. %s is the name of the app (for example "Firefox"). -->
+  <!-- Preference summary for saving the security codes of credit cards. %s is the name of the app (for example "Subzero"). -->
   <string name="preferences_credit_cards_save_security_codes_summary">%s šifrē kartes numuru un drošības kodu, lai vēlāk varētu veikt maksājumus ātrāk</string>
   <!-- Preference option for adding a card -->
   <string name="preferences_credit_cards_add_credit_card_2">Pievienot karti</string>
@@ -845,9 +845,9 @@
   <string name="edit_2">Labot paroli</string>
   <!-- The page title for adding new password. -->
   <string name="add_login_2">Pievienot paroli</string>
-  <!-- Text displayed when user has disabled tab syncing in Firefox Sync Account -->
+  <!-- Text displayed when user has disabled tab syncing in Subzero Sync Account -->
   <string name="synced_tabs_enable_tab_syncing">Lūgums iespējot ciļņu vienādošanu.</string>
-  <!-- Text displayed on a button in the synced tabs screen to link users to sign in when a user is not signed in to Firefox Sync -->
+  <!-- Text displayed on a button in the synced tabs screen to link users to sign in when a user is not signed in to Subzero Sync -->
   <string name="synced_tabs_sign_in_button">Pieteikties, lai vienādotu</string>
   <!--
     Label for the button in the shortcuts home screen section that expands the section to show
@@ -913,7 +913,7 @@
   <string name="download_language_all_languages_item_preference_to_delete">Izdzēst visas valodas</string>
   <!-- The title of the warning card informs the user that an error has occurred when fetching the list of languages. -->
   <string name="download_languages_fetch_error_warning_text">Nevarēja ielādēt valodas. Lūgums atgriezties vēlāk.</string>
-  <!-- Additional information for the dialog used by the translations feature to confirm deleting a language. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Additional information for the dialog used by the translations feature to confirm deleting a language. %1$s is the name of the app (for example "Subzero"). -->
   <string name="delete_language_file_dialog_message">Ja izdzēsīsi šo valodu, %1$s tulkošanas laikā kešatmiņā lejupielādēs daļējas valodas.</string>
   <!--
     Title for the dialog used by the translations feature to confirm deleting all languages file.
@@ -921,7 +921,7 @@
     %1$s is the size in kilobytes or megabytes of the language file.
   -->
   <string name="delete_language_all_languages_file_dialog_title">Izdzēst visas valodas (%1$s)?</string>
-  <!-- Additional information for the dialog used by the translations feature to confirm deleting all languages file. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Additional information for the dialog used by the translations feature to confirm deleting all languages file. %1$s is the name of the app (for example "Subzero"). -->
   <string name="delete_language_all_languages_file_dialog_message">Ja izdzēsīsi visas valodas, %1$s tulkošanas laikā kešatmiņā lejupielādēs daļējas valodas.</string>
   <!--
     Unified Trust Panel
@@ -933,7 +933,7 @@
   <string name="protection_panel_etp_toggle_disabled_description_2">Ir ieteicama aizsardzības pret izsekošanu ieslēgšana.</string>
   <!-- Title text for the protection panel permissions section. -->
   <string name="protection_panel_permissions_title">Atļaujas</string>
-  <!-- Certificate panel - Title of the section that contains the website's certificate information (issued to, issued by, etc.) as verified by Firefox (thus guaranteeing the HTTPS connection is secure) -->
+  <!-- Certificate panel - Title of the section that contains the website's certificate information (issued to, issued by, etc.) as verified by Subzero (thus guaranteeing the HTTPS connection is secure) -->
   <string name="certificate_details_panel_secure_connection_title">Drošs savienojums</string>
   <!-- Certificate panel - Label for the organization, locality and country the website's certificate was issued to -->
   <string name="certificate_details_panel_issued_to_label">Sertifikāts izsniegts:</string>
@@ -1005,7 +1005,7 @@
   <string name="wrex_widget_wallpapers">Tapetes</string>
   <!-- Sports widget menu item to remove the widget from the homepage. -->
   <string name="wrex_widget_remove_widget">Noņemt logrīku</string>
-  <!-- Title used when sharing the team's matches page from the sports widget. %1$s is the app name (for example, "Firefox") and %2$s is the team name (for example, "Wrexham AFC"). -->
+  <!-- Title used when sharing the team's matches page from the sports widget. %1$s is the app name (for example, "Subzero") and %2$s is the team name (for example, "Wrexham AFC"). -->
   <string name="wrex_widget_share_title">%1$s — %2$s</string>
   <!-- Sports widget match status label shown at full-time (abbreviated) - indicates the match has ended, after regulation and extra time have been played -->
   <string name="wrex_widget_match_full_time_short">SL</string>
@@ -1084,9 +1084,9 @@
   <string name="lens_camera_upload_failed">Nevarēja iegūt iznākumu no Google Lens</string>
   <!-- Action in the snackbar shown when an image picked from the gallery or taken with the camera could not be searched with Google Lens. Tapping it searches the same image again. -->
   <string name="lens_camera_upload_failed_retry_button">Mēģināt vēlreiz</string>
-  <!-- Title of the Firefox Labs Sandboxing experiment. -->
+  <!-- Title of the Subzero Labs Sandboxing experiment. -->
   <string name="firefox_labs_website_isolation_title" tools:ignore="UnusedResources">Tīmekļvietnes nošķiršana</string>
-  <!-- Description of the Firefox Labs Sandboxing experiment. -->
+  <!-- Description of the Subzero Labs Sandboxing experiment. -->
   <string name="firefox_labs_website_isolation_description" tools:ignore="UnusedResources">Papildu šķērslis starp tīmekļvietnēm, kas palīdz aizsargāt datus cilnēs. Var ietekmēt veiktspēju, noturīgumu, tīmekļvietņu saderīgumu un to, kā tiek saglabāta pārlūkošanas vēsture.</string>
   <!--
     PDF viewer toolbar and buttons

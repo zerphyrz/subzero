@@ -192,7 +192,7 @@ class Settings(
     var showRecentTabsFeature by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_recent_tabs),
-            default = { homescreenSections[HomeScreenSection.JUMP_BACK_IN] == true },
+            default = { false }, // Subzero: clean start page
         )
 
     /** Indicates if the stories homescreen section should be shown. */
@@ -201,7 +201,7 @@ class Settings(
         lazyFeatureFlagBooleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_pocket_homescreen_recommendations),
             featureFlag = ContentRecommendationsFeatureHelper.isContentRecommendationsFeatureEnabled(appContext),
-            defaultValue = { homescreenSections[HomeScreenSection.POCKET] == true },
+            defaultValue = { false }, // Subzero: no stories
         )
 
     /** Indicates what simple toolbar shortcut key is currently selected. */
@@ -243,7 +243,7 @@ class Settings(
     val showPocketSponsoredStories by
         lazyFeatureFlagBooleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_pocket_sponsored_stories),
-            defaultValue = { homescreenSections[HomeScreenSection.POCKET_SPONSORED_STORIES] == true },
+            defaultValue = { false },
             featureFlag = ContentRecommendationsFeatureHelper.isPocketSponsoredStoriesFeatureEnabled(appContext),
         )
 
@@ -1357,6 +1357,10 @@ class Settings(
             appContext.getPreferenceKey(R.string.pref_key_tracking_protection_standard_option),
             true,
         )
+
+    /** Subzero: whether the built-in ad blocker is on (stored in Subzero's own preferences). */
+    val subzeroAdBlockEnabled: Boolean
+        get() = org.mozilla.fenix.subzero.SubzeroSettings.get(appContext).adBlockEnabled
 
     val useStrictTrackingProtection by
         booleanPreference(

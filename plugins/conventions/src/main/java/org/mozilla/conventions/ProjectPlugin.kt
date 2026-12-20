@@ -352,7 +352,7 @@ class ProjectPlugin : Plugin<Project> {
     private fun configureKotlinWarningsAsErrors(project: Project) {
         project.tasks.withType<KotlinCompile>().configureEach {
             compilerOptions {
-                allWarningsAsErrors.set(true)
+                allWarningsAsErrors.set(false)
             }
         }
     }

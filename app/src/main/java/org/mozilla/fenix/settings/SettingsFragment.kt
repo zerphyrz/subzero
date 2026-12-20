@@ -4,6 +4,9 @@
 
 package org.mozilla.fenix.settings
 
+import androidx.preference.SwitchPreferenceCompat
+import org.mozilla.fenix.subzero.SubzeroAdBlocker
+import org.mozilla.fenix.subzero.SubzeroCustomizeActivity
 import android.Manifest.permission.ACCESS_LOCAL_NETWORK
 import android.content.DialogInterface
 import android.content.Intent
@@ -360,6 +363,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
         openLinksInAppsSettingsPreference.summary = settings.getOpenLinksInAppsString()
 
         setupPreferences(settings)
+        setupSubzeroPreferences()
 
         if (shouldUpdateAccountUIState) {
             accountUiView.updateAccountUIState(
@@ -377,6 +381,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
 
         val directions: NavDirections? =
             when (preference.key) {
+                resources.getString(R.string.pref_key_subzero_appearance) -> {
+                    startActivity(Intent(requireContext(), SubzeroCustomizeActivity::class.java))
+                    null
+                }
+
                 /* Top level account preferences.
                 Note: Only ONE of these preferences is visible at a time. */
                 resources.getString(R.string.pref_key_sign_in) -> {
@@ -619,6 +628,29 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
             }
         directions?.let { navigateFromSettings(directions) }
         return super.onPreferenceTreeClick(preference)
+    }
+
+    /** Subzero: the Appearance / Ad Blocker entries, and hiding what Subzero doesn't ship. */
+    private fun setupSubzeroPreferences() {
+        val context = requireContext()
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_subzero_adblock).apply {
+            isChecked = SubzeroAdBlocker.isEnabled(context)
+            setOnPreferenceChangeListener { _, newValue ->
+                SubzeroAdBlocker.setEnabled(context, newValue == true)
+                true
+            }
+        }
+        listOf(
+            R.string.pref_key_firefox_labs,
+            R.string.pref_key_email_masks,
+            R.string.pref_key_translation,
+            R.string.pref_key_page_summaries,
+            R.string.pref_key_ai_controls,
+            R.string.pref_key_ip_protection_settings,
+            R.string.pref_key_credit_cards,
+            R.string.pref_key_sync_debug,
+            R.string.pref_key_sign_in,
+        ).forEach { key -> findPreference<Preference>(getString(key))?.isVisible = false }
     }
 
     private fun setupPreferences(settings: Settings) {

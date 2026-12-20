@@ -33,7 +33,7 @@ class TrackingProtectionPolicyFactory(
     ): TrackingProtectionPolicy {
         val trackingProtectionPolicy =
             when {
-                settings.useStrictTrackingProtection ->
+                settings.useStrictTrackingProtection || (settings.subzeroAdBlockEnabled && settings.useStandardTrackingProtection) ->
                     TrackingProtectionPolicy.strict(
                         getAllowBaselineTrackingProtection(),
                         getAllowConvenienceTrackingProtection(),

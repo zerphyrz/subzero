@@ -16,6 +16,8 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.settings.requirePreference
 
+private const val SUBZERO_HIDE_ACCOUNTS = true
+
 class AccountUiView(
     fragment: PreferenceFragmentCompat,
     private val scope: CoroutineScope,
@@ -43,6 +45,15 @@ class AccountUiView(
      * and logged-in but needs to re-authenticate.
      */
     fun updateAccountUIState(context: Context, profile: Profile?) {
+        // Subzero: no account / sync UI.
+        if (SUBZERO_HIDE_ACCOUNTS) {
+            preferenceSignIn.isVisible = false
+            preferenceSignInPromo.isVisible = false
+            preferenceFirefoxAccount.isVisible = false
+            preferenceFirefoxAccountAuthError.isVisible = false
+            accountPreferenceCategory.isVisible = false
+            return
+        }
         val account = accountManager.authenticatedAccount()
 
         // Signed-in, no problems.

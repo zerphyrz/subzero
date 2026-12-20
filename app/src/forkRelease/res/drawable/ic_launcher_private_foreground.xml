@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subzero star icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,27 Q55.6,46 57.4,50.6 Q62,52.4 81,54 Q62,55.6 57.4,57.4 Q55.6,62 54,81 Q52.4,62 50.6,57.4 Q46,55.6 27,54 Q46,52.4 50.6,50.6 Q52.4,46 54,27 Z" />
+</vector>

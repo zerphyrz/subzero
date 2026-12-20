@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_key_subzero_appearance" translatable="false">pref_key_subzero_appearance</string>
+    <string name="pref_key_subzero_adblock" translatable="false">pref_key_subzero_adblock</string>
+    <string name="subzero_appearance" translatable="false">Appearance</string>
+    <string name="subzero_appearance_summary" translatable="false">Accent color, background and private tab theme</string>
+    <string name="subzero_adblock" translatable="false">Ad Blocker</string>
+    <string name="subzero_adblock_summary" translatable="false">Block ads and trackers on every site</string>
+</resources>
