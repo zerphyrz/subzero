@@ -474,6 +474,11 @@ private fun TabItem(
     val showAccentLine = state.isSelected && context.subzero.accentActiveTab
     val accent = MaterialTheme.colorScheme.primary
     var menuOpen by remember { mutableStateOf(false) }
+    // A long press opens the menu; the release that follows must not also count as a tap on the tab.
+    var suppressClick by remember { mutableStateOf(false) }
+    val onTabClick = {
+        if (suppressClick) suppressClick = false else onSelectedTabClick(state.id, state.url)
+    }
 
     TabStripCard(
         modifier =
@@ -487,7 +492,10 @@ private fun TabItem(
         SubzeroTabContextMenu(
             expanded = menuOpen,
             tabId = state.id,
-            onDismiss = { menuOpen = false },
+            onDismiss = {
+                menuOpen = false
+                suppressClick = false
+            },
             onCloseTab = { onCloseTabClick(state.id, state.isPrivate) },
         )
         if (isPinned) {
@@ -495,8 +503,14 @@ private fun TabItem(
                 modifier =
                     Modifier.fillMaxSize()
                         .subzeroAccentLine(showAccentLine, accent)
-                        .subzeroLongPress(onLongPress = { menuOpen = true }, onDragAfterLongPress = { menuOpen = false })
-                        .clickable { onSelectedTabClick(state.id, state.url) }
+                        .subzeroLongPress(onLongPress = {
+                            menuOpen = true
+                            suppressClick = true
+                        }, onDragAfterLongPress = {
+                            menuOpen = false
+                            suppressClick = false
+                        })
+                        .clickable(onClick = onTabClick)
                         .semantics {
                             role = Role.Tab
                             selected = state.isSelected
@@ -511,8 +525,14 @@ private fun TabItem(
             modifier =
                 Modifier.fillMaxSize()
                     .subzeroAccentLine(showAccentLine, accent)
-                    .subzeroLongPress(onLongPress = { menuOpen = true }, onDragAfterLongPress = { menuOpen = false })
-                    .clickable { onSelectedTabClick(state.id, state.url) }
+                    .subzeroLongPress(onLongPress = {
+                            menuOpen = true
+                            suppressClick = true
+                        }, onDragAfterLongPress = {
+                            menuOpen = false
+                            suppressClick = false
+                        })
+                    .clickable(onClick = onTabClick)
                     .semantics {
                         role = Role.Tab
                         selected = state.isSelected
