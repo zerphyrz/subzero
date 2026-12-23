@@ -43,68 +43,90 @@
     <androidx.preference.PreferenceCategory
         android:title="@string/preferences_category_general"
         android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_subzero_appearance"
+            android:icon="@drawable/ic_sz_palette_24"
+            android:summary="@string/subzero_appearance_summary"
+            android:title="@string/subzero_appearance" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="@string/pref_key_subzero_adblock"
+            android:icon="@drawable/mozac_ic_shield_checkmark_24"
+            android:persistent="false"
+            android:summary="@string/subzero_adblock_summary"
+            android:title="@string/subzero_adblock" />
         <androidx.preference.Preference
             app:iconSpaceReserved="false"
             android:key="@string/pref_key_search_settings"
+            android:icon="@drawable/mozac_ic_search_24"
             android:title="@string/preferences_search" />
 
         <androidx.preference.Preference
             app:iconSpaceReserved="false"
             android:key="@string/pref_key_tabs"
+            android:icon="@drawable/mozac_ic_tab_tray_24"
             android:title="@string/preferences_tabs" />
 
         <androidx.preference.Preference
             app:iconSpaceReserved="false"
             android:key="@string/pref_key_home"
+            android:icon="@drawable/mozac_ic_home_24"
             android:title="@string/preferences_home_2" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_customize"
+            android:icon="@drawable/mozac_ic_tool_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_customize" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_passwords"
+            android:icon="@drawable/mozac_ic_login_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_passwords_logins_and_passwords_2" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_email_masks"
+            app:isPreferenceVisible="false"
             android:title="@string/preferences_email_masks"
-            app:iconSpaceReserved="false"
-            app:isPreferenceVisible="false" />
+            app:iconSpaceReserved="false" />
 
         <androidx.preference.Preference
             app:iconSpaceReserved="false"
             android:key="@string/pref_key_credit_cards"
+            app:isPreferenceVisible="false"
+            android:icon="@drawable/mozac_ic_credit_card_24"
             android:title="@string/preferences_credit_cards_2" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_accessibility"
+            android:icon="@drawable/mozac_ic_accessibility_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_accessibility" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_language"
+            android:icon="@drawable/mozac_ic_globe_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_language" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_translation"
-            app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
+            app:iconSpaceReserved="false"
             android:title="@string/preferences_translations" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_page_summaries"
-            app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
+            app:iconSpaceReserved="false"
             android:title="@string/preferences_page_summaries" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_ai_controls"
-            app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
+            app:iconSpaceReserved="false"
             android:title="@string/preferences_ai_controls" />
 
         <androidx.preference.Preference
@@ -115,6 +137,7 @@
 
         <org.mozilla.fenix.settings.DefaultBrowserPreference
             android:key="@string/pref_key_make_default_browser"
+            android:icon="@drawable/mozac_ic_globe_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_set_as_default_browser" />
     </androidx.preference.PreferenceCategory>
@@ -126,48 +149,56 @@
 
         <androidx.preference.Preference
             android:key="@string/pref_key_private_browsing"
+            android:icon="@drawable/mozac_ic_private_mode_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_private_browsing_options" />
 
         <org.mozilla.fenix.settings.IPProtectionPreference
             android:key="@string/pref_key_ip_protection_settings"
-            app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
+            app:iconSpaceReserved="false"
             app:allowDividerAbove="false"/>
 
         <androidx.preference.Preference
             android:key="@string/pref_key_https_only_settings"
+            android:icon="@drawable/mozac_ic_lock_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_https_only_title" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_doh_settings"
+            android:icon="@drawable/mozac_ic_shield_24"
             app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
             android:title="@string/preference_doh_title" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_tracking_protection_settings"
+            android:icon="@drawable/mozac_ic_shield_24"
             app:iconSpaceReserved="false"
             android:title="@string/preference_enhanced_tracking_protection" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_site_permissions"
+            android:icon="@drawable/mozac_ic_permissions_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_site_settings" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_delete_browsing_data"
+            android:icon="@drawable/mozac_ic_delete_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_delete_browsing_data" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_delete_browsing_data_on_quit_preference"
+            android:icon="@drawable/mozac_ic_data_clearance_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_delete_browsing_data_on_quit" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_notifications"
+            android:icon="@drawable/mozac_ic_notification_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_notifications" />
     </androidx.preference.PreferenceCategory>
@@ -178,37 +209,44 @@
         android:layout="@layout/preference_category_no_icon_style">
         <androidx.preference.Preference
             android:key="@string/pref_key_addons"
+            android:icon="@drawable/mozac_ic_extension_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_extensions" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_install_local_addon"
+            android:icon="@drawable/mozac_ic_folder_24"
             app:iconSpaceReserved="false"
             app:isPreferenceVisible="false"
             android:title="@string/preferences_install_local_extension" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_override_amo_collection"
+            android:icon="@drawable/mozac_ic_extension_cog_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_customize_extension_collection" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_link_sharing"
+            android:icon="@drawable/mozac_ic_link_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_link_sharing" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_open_links_in_apps"
+            android:icon="@drawable/mozac_ic_link_24"
             android:title="@string/preferences_open_links_in_apps"
             app:iconSpaceReserved="false" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_downloads"
+            android:icon="@drawable/mozac_ic_download_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_downloads_2" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_firefox_labs"
+            app:isPreferenceVisible="false"
             app:iconSpaceReserved="false"
             android:title="@string/firefox_labs_title" />
 
@@ -220,6 +258,7 @@
 
         <androidx.preference.SwitchPreferenceCompat
             android:key="@string/pref_key_remote_debugging"
+            android:icon="@drawable/mozac_ic_tool_24"
             android:title="@string/preferences_remote_debugging"
             app:iconSpaceReserved="false"
             android:defaultValue="false" />
@@ -227,11 +266,13 @@
         <androidx.preference.SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="@string/pref_key_enable_gecko_logs"
+            android:icon="@drawable/mozac_ic_tool_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_enable_gecko_logs" />
 
         <androidx.preference.Preference
             android:key="@string/pref_key_local_network_access"
+            android:icon="@drawable/mozac_ic_globe_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_local_network_access" />
     </PreferenceCategory>
@@ -242,6 +283,7 @@
         android:layout="@layout/preference_category_no_icon_style">
         <androidx.preference.Preference
             android:key="@string/pref_key_about"
+            android:icon="@drawable/mozac_ic_information_24"
             app:iconSpaceReserved="false"
             android:title="@string/preferences_about" />
 

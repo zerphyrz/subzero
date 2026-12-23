@@ -105,3 +105,8 @@ test_artifacts/
 
 # Web extensions: manifest.json files are generated
 manifest.json
+
+# Subzero local build outputs
+.kotlin/
+netwerk/
+venv/

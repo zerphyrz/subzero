@@ -419,7 +419,8 @@ fun tabItemConditionalBorder(selectionState: TabsTrayItemSelectionState): Border
 @Composable
 @ReadOnlyComposable
 fun tabItemBorderFocused(): BorderStroke {
-    return BorderStroke(width = FirefoxTheme.layout.border.heaviest, brush = FirefoxTheme.gradients.tabOutline.brush)
+    // Subzero: solid accent outline instead of the Firefox gradient.
+    return BorderStroke(width = FirefoxTheme.layout.border.heaviest, color = MaterialTheme.colorScheme.primary)
 }
 
 /**
@@ -450,9 +451,25 @@ fun Modifier.tabListItemShapeStyling(
 /** Returns the container color used by tab grid items. */
 @Composable
 fun tabGridItemContainerColor(selectionState: TabsTrayItemSelectionState): Color {
-    return if (selectionState.isSelected) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceBright
+    return when {
+        selectionState.isSelected -> MaterialTheme.colorScheme.secondaryContainer
+        // Subzero: the current tab's card is filled with the accent color (Quetta style).
+        selectionState.isSubzeroCurrentTab -> MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.surfaceContainerHigh
     }
 }
+
+/** Subzero: content color for a grid tab card header. */
+@Composable
+@ReadOnlyComposable
+fun tabGridItemContentColor(selectionState: TabsTrayItemSelectionState): Color {
+    return when {
+        selectionState.isSelected -> MaterialTheme.colorScheme.onSecondaryContainer
+        selectionState.isSubzeroCurrentTab -> MaterialTheme.colorScheme.onPrimary
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+}
+
+/** Whether this is the tab currently shown in the browser (and not in multi-select mode). */
+val TabsTrayItemSelectionState.isSubzeroCurrentTab: Boolean
+    get() = isFocused && focusEnabled && !multiSelectEnabled

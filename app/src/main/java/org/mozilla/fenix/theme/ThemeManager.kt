@@ -7,6 +7,7 @@ package org.mozilla.fenix.theme
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.util.TypedValue
 import android.view.Window
 import androidx.annotation.AnyRes
@@ -26,6 +27,7 @@ import org.mozilla.fenix.HomeActivity
 import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode
 import org.mozilla.fenix.customtabs.ExternalAppBrowserActivity
+import org.mozilla.fenix.subzero.SubzeroSettings
 
 abstract class ThemeManager {
 
@@ -69,7 +71,19 @@ abstract class ThemeManager {
     }
 
     fun setActivityTheme(activity: Activity) {
-        activity.setTheme(currentThemeResource)
+        val subzero = SubzeroSettings.get(activity)
+        val privateLikeNormal = isPrivate && subzero.privateUsesNormalTheme
+        activity.setTheme(if (privateLikeNormal) R.style.NormalTheme else currentThemeResource)
+
+        // Subzero: layer the user's accent and (in dark mode) background on top of the base theme.
+        val isNight =
+            (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        val usesDarkTheme = isNight || (isPrivate && !privateLikeNormal)
+        activity.theme.applyStyle(subzero.accentFor(isPrivate).styleRes, true)
+        if (usesDarkTheme) {
+            activity.theme.applyStyle(subzero.backgroundFor(isPrivate).styleRes, true)
+        }
     }
 
     companion object {

@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
@@ -190,7 +191,8 @@ private fun TabContent(
                         }
                     },
             shape = tabContentCardShape,
-            border = tabItemConditionalBorder(selectionState),
+            // Subzero: the accent-filled card is the highlight, no extra outline.
+            border = null,
             colors = CardDefaults.cardColors(containerColor = tabGridItemContainerColor(selectionState)),
         ) {
             Column(modifier = Modifier.aspectRatio(gridItemAspectRatio)) {
@@ -239,14 +241,14 @@ private fun Header(
     ) {
         Spacer(modifier = Modifier.width(FirefoxTheme.layout.space.static100))
 
-        TabIcon(tab = tab)
+        TabIcon(tab = tab, tint = tabGridItemContentColor(selectionState))
 
         Spacer(modifier = Modifier.width(FirefoxTheme.layout.space.static50))
 
         Text(
             text = tab.title.take(MAX_URI_LENGTH),
             modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = tabGridItemContentColor(selectionState),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = FirefoxTheme.typography.caption,
@@ -263,7 +265,7 @@ private fun Header(
 }
 
 @Composable
-private fun TabIcon(tab: TabsTrayItem.Tab) {
+private fun TabIcon(tab: TabsTrayItem.Tab, tint: Color) {
     val icon = tab.icon
     if (icon != null) {
         icon.prepareToDraw()
@@ -273,9 +275,11 @@ private fun TabIcon(tab: TabsTrayItem.Tab) {
             modifier = Modifier.size(TabHeaderFaviconSize),
         )
     } else if (tab.url == ABOUT_HOME_URL) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_firefox),
+        // Subzero: the start page shows the Subzero star.
+        Icon(
+            painter = painterResource(id = R.drawable.ic_sz_star_24),
             contentDescription = null,
+            tint = tint,
             modifier = Modifier.size(TabHeaderFaviconSize),
         )
     } else {
@@ -297,6 +301,7 @@ private fun UtilityIcon(
         CloseButton(
             tab = tab,
             onCloseClick = onCloseClick,
+            tint = tabGridItemContentColor(selectionState),
         )
     } else {
         Box(
@@ -312,6 +317,7 @@ private fun UtilityIcon(
 private fun CloseButton(
     tab: TabsTrayItem.Tab,
     onCloseClick: (TabsTrayItem.Tab) -> Unit,
+    tint: Color,
 ) {
     IconButton(
         onClick = {
@@ -327,7 +333,7 @@ private fun CloseButton(
         Icon(
             painter = painterResource(id = iconsR.drawable.mozac_ic_cross_20),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = tint,
         )
     }
 }

@@ -96,6 +96,9 @@ import mozilla.components.support.webextensions.WebExtensionOptionsPageObserver
 import mozilla.components.support.webextensions.WebExtensionPopupObserver
 import mozilla.components.ui.icons.R as iconsR
 import mozilla.telemetry.glean.private.NoExtras
+import org.mozilla.fenix.subzero.SubzeroAdBlocker
+import org.mozilla.fenix.subzero.SubzeroPreferenceStyler
+import org.mozilla.fenix.subzero.SubzeroSettings
 import org.mozilla.fenix.GleanMetrics.AppIcon
 import org.mozilla.fenix.GleanMetrics.Events
 import org.mozilla.fenix.GleanMetrics.Metrics
@@ -222,7 +225,10 @@ import mozilla.components.support.base.log.logger.Logger
  * - browser screen
  */
 @SuppressWarnings("TooManyFunctions", "LargeClass", "LongMethod")
+private const val SUBZERO_ADBLOCK_BOOTSTRAP_DELAY_MS = 3000L
+
 open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, CrashActionDispatcher {
+    private var subzeroThemeVersion = 0
 
     private val logger = Logger("HomeActivity")
 
@@ -512,8 +518,17 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             // Browsing mode & theme setup should always be called before super.onCreate.
             browsingModeManager = createBrowsingModeManager(intent)
             setupTheme()
+            subzeroThemeVersion = SubzeroSettings.get(this).themeVersion
 
             super.onCreate(savedInstanceState)
+        }
+
+        SubzeroPreferenceStyler.register(supportFragmentManager)
+
+        // Subzero: offer to set up the ad blocker extension once, a moment after the first start.
+        lifecycleScope.launch {
+            delay(SUBZERO_ADBLOCK_BOOTSTRAP_DELAY_MS)
+            SubzeroAdBlocker.bootstrapIfNeeded(this@HomeActivity)
         }
 
         // Must run after the edge-to-edge capable theme is applied by
@@ -549,6 +564,11 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         DefaultGleanDebugToolsStorage.persistDebugViewTagIfRequested(intent, components.settings)
 
         components.settings.seedOnboardingCompletedTimestampForDebugIfNeeded()
+
+        // Subzero: no onboarding flow, go straight to the browser.
+        if (!components.fenixOnboarding.userHasBeenOnboarded()) {
+            components.fenixOnboarding.finish()
+        }
 
         val shouldShowOnboarding =
             !intent.isAllowedDuringOnboardingIntent(packageName) &&
@@ -864,6 +884,12 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
     @CallSuper
     override fun onResume() {
         super.onResume()
+
+        // Subzero: the user changed the look in the Customize screen, re-apply the theme.
+        if (SubzeroSettings.get(this).themeVersion != subzeroThemeVersion) {
+            recreate()
+            return
+        }
 
         // Diagnostic breadcrumb for "Display already aquired" crash:
         // https://github.com/mozilla-mobile/android-components/issues/7960

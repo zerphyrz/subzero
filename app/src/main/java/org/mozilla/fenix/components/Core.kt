@@ -413,7 +413,7 @@ class Core(
                         TranslationsEnabledSettings.dataStore(context).isEnabled.first()
                     },
                 ),
-                AboutHomeMiddleware(homepageTitle = context.getString(R.string.tab_tray_homepage_tab)),
+                AboutHomeMiddleware(homepageTitle = context.getString(R.string.subzero_new_tab_title)),
                 BrowserVisualCompletenessMiddleware(visualCompletenessQueue),
                 TabGroupMiddleware(tabGroupRepository = tabGroupRepository, scope = applicationScope),
                 PictureInPictureMiddleware(),

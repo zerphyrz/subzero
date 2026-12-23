@@ -889,13 +889,9 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
             }
             // First run of app no default set, set the default to Follow System for 28+ and Normal Mode otherwise
             else -> {
-                if (SDK_INT >= Build.VERSION_CODES.P) {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-                    settings.shouldFollowDeviceTheme = true
-                } else {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                    settings.shouldUseLightTheme = true
-                }
+                // Subzero: dark by default, like Quetta.
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+                settings.shouldUseDarkTheme = true
             }
         }
     }

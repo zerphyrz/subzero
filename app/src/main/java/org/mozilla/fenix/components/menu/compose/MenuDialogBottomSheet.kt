@@ -51,7 +51,7 @@ fun MenuDialogBottomSheet(
         Column(
             modifier =
                 Modifier.background(
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
                         shape = cornerShape,
                     )
                     .nestedScroll(rememberNestedScrollInteropConnection())

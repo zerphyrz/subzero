@@ -192,7 +192,7 @@ class Settings(
     var showRecentTabsFeature by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_recent_tabs),
-            default = { homescreenSections[HomeScreenSection.JUMP_BACK_IN] == true },
+            default = { false }, // Subzero: clean start page
         )
 
     /** Indicates if the stories homescreen section should be shown. */
@@ -201,7 +201,7 @@ class Settings(
         lazyFeatureFlagBooleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_pocket_homescreen_recommendations),
             featureFlag = ContentRecommendationsFeatureHelper.isContentRecommendationsFeatureEnabled(appContext),
-            defaultValue = { homescreenSections[HomeScreenSection.POCKET] == true },
+            defaultValue = { false }, // Subzero: no stories
         )
 
     /** Indicates what simple toolbar shortcut key is currently selected. */
@@ -243,7 +243,7 @@ class Settings(
     val showPocketSponsoredStories by
         lazyFeatureFlagBooleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_pocket_sponsored_stories),
-            defaultValue = { homescreenSections[HomeScreenSection.POCKET_SPONSORED_STORIES] == true },
+            defaultValue = { false },
             featureFlag = ContentRecommendationsFeatureHelper.isPocketSponsoredStoriesFeatureEnabled(appContext),
         )
 
@@ -310,7 +310,7 @@ class Settings(
     var showPrivacyReportFeature by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_privacy_report),
-            default = { homescreenSections[HomeScreenSection.PRIVACY_REPORT] == true },
+            default = { false }, // Subzero: clean start page
         )
 
     /** Indicates whether or not the privacy report should be shown in the tab manager. */
@@ -649,7 +649,8 @@ class Settings(
     var allowScreenshotsInPrivateMode by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_allow_screenshots_in_private_mode),
-            default = false,
+            // Subzero: screenshots are allowed in private tabs unless turned off in settings.
+            default = true,
         )
 
     var allowScreenCaptureInSecureScreens by
@@ -1358,6 +1359,10 @@ class Settings(
             true,
         )
 
+    /** Subzero: whether the built-in ad blocker is on (stored in Subzero's own preferences). */
+    val subzeroAdBlockEnabled: Boolean
+        get() = org.mozilla.fenix.subzero.SubzeroSettings.get(appContext).adBlockEnabled
+
     val useStrictTrackingProtection by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_tracking_protection_strict_default),
@@ -1650,7 +1655,7 @@ class Settings(
     var shouldUseBottomToolbar by
         booleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_toolbar_bottom),
-            default = true,
+            default = false, // Subzero: address bar on top, like Quetta
             persistDefaultIfNotExists = true,
         )
 
@@ -2386,7 +2391,8 @@ class Settings(
     var isDynamicToolbarEnabled by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_dynamic_toolbar),
-            default = true,
+            // Subzero: like Quetta, the tab strip and toolbar stay put while scrolling (use fullscreen to hide them).
+            default = false,
         )
 
     var useNewDynamicToolbarBehaviour by
@@ -2430,7 +2436,8 @@ class Settings(
         // an emulator bug that causes the doesDeviceHaveHinge check to return true on emulators,
         // causing it to be disabled on emulator tablets for API 34 and below.
         // https://issuetracker.google.com/issues/296162661
-        return context.isLargeScreenSize() && !context.doesDeviceHaveHinge()
+        // Subzero: Quetta shows its tab strip on every large screen, foldables included.
+        return context.isLargeScreenSize()
     }
 
     /** Show the Addresses autofill feature. */
@@ -2758,7 +2765,8 @@ class Settings(
     var enableHomepageAsNewTab by
         booleanPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_enable_homepage_as_new_tab),
-            default = { FxNimbus.features.homepageAsNewTab.value().enabled },
+            // Subzero: a new page is a real "Zero" tab in the tab strip, like Quetta.
+            default = { true },
         )
 
     /** Indicates if the Homepage Search Bar is enabled. */

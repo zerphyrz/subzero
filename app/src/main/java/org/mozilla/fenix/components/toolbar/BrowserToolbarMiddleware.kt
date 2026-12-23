@@ -5,6 +5,8 @@
 package org.mozilla.fenix.components.toolbar
 
 import android.content.Context
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.text.TextUtils
 import androidx.annotation.VisibleForTesting
@@ -167,6 +169,7 @@ import org.mozilla.fenix.summarization.onboarding.SummarizationFeatureDiscoveryC
 import org.mozilla.fenix.tabstray.ext.isActiveDownload
 import org.mozilla.fenix.tabstray.redux.state.Page
 import org.mozilla.fenix.translations.TranslationsEnabledSettings
+import org.mozilla.fenix.subzero.SubzeroAdBlocker
 import org.mozilla.fenix.utils.Settings
 import org.mozilla.fenix.utils.Stories.hasUrlOfAHomeScreenStory
 import org.mozilla.fenix.utils.Stories.hasUrlOfAStoriesScreenStory
@@ -204,6 +207,16 @@ internal sealed class DisplayActions(override val source: Source) : BrowserToolb
     data class EditShortcutClicked(override val source: Source) : DisplayActions(source)
 }
 
+/** Subzero (Quetta-style) toolbar buttons. */
+@VisibleForTesting
+internal sealed class SubzeroToolbarActions : BrowserToolbarEvent {
+    /** The ad blocker extension button: opens the extension's own popup. */
+    data object AdBlockerExtensionClicked : SubzeroToolbarActions()
+
+    /** Toggles desktop site for the current tab. */
+    data object DesktopModeClicked : SubzeroToolbarActions()
+}
+
 @VisibleForTesting
 internal sealed class StartPageActions(override val source: Source) : BrowserToolbarEvent {
     data object SiteInfoClicked : StartPageActions(Source.AddressBar.PageStart)
@@ -235,6 +248,9 @@ internal sealed class PageEndActionsInteractions(override val source: Source) : 
 
     data class PictureInPictureClicked(val isActive: Boolean) : PageEndActionsInteractions(Source.AddressBar.PageEnd)
 }
+
+/** Subzero hides the translate / share page shortcuts from the address bar. */
+private const val SUBZERO_SHOW_PAGE_SHORTCUTS = false
 
 internal object BrowserToolbarTestTags {
     const val SITE_INFO_LOCAL_FILE = "browser.toolbar.site.info.local.file"
@@ -335,6 +351,7 @@ class BrowserToolbarMiddleware(
                 observeProgressBarUpdates(store)
                 observeOrientationChanges(store)
                 observeTabsCountUpdates(store)
+                observeSubzeroToolbarUpdates(store)
                 observeMenuHighlightChanges(store)
                 observeAcceptingCancellingPrivateDownloads(store)
                 observePageNavigationStatus(store)
@@ -355,6 +372,28 @@ class BrowserToolbarMiddleware(
 
             is StartPageActions.SiteInfoClicked -> {
                 onSiteInfoClicked()
+                next(action)
+            }
+
+            is SubzeroToolbarActions.AdBlockerExtensionClicked -> {
+                val extension = browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+                val tabAction =
+                    browserStore.state.selectedTab?.extensionState?.get(SubzeroAdBlocker.UBLOCK_ID)?.browserAction
+                val browserAction = extension?.browserAction
+                if (browserAction != null) {
+                    browserAction.copyWithOverride(tabAction).onClick()
+                } else {
+                    navController.navigateSafe(
+                        R.id.browserFragment,
+                        NavGraphDirections.actionGlobalAddonsManagementFragment(),
+                    )
+                }
+                next(action)
+            }
+
+            is SubzeroToolbarActions.DesktopModeClicked -> {
+                val isDesktop = browserStore.state.selectedTab?.content?.desktopMode == true
+                sessionUseCases.requestDesktopSite(!isDesktop)
                 next(action)
             }
 
@@ -830,6 +869,7 @@ class BrowserToolbarMiddleware(
         val isWideScreen = isWideScreen()
 
         return listOf(
+                ToolbarActionConfig(ToolbarAction.Homepage) { isWideScreen },
                 ToolbarActionConfig(ToolbarAction.Back) { isWideScreen },
                 ToolbarActionConfig(ToolbarAction.Forward) { isWideScreen },
                 ToolbarActionConfig(ToolbarAction.RefreshOrStop) { isWideScreen },
@@ -862,14 +902,16 @@ class BrowserToolbarMiddleware(
                         !browserScreenStore.state.readerModeStatus.isAvailable &&
                         browserStore.state.selectedTab?.mediaSessionState != null
                 },
+                // Subzero: Quetta keeps the address bar clean, no translate / share buttons.
                 ToolbarActionConfig(ToolbarAction.Translate) {
-                    browserScreenStore.state.pageTranslationStatus.isTranslationPossible &&
+                    SUBZERO_SHOW_PAGE_SHORTCUTS &&
+                        browserScreenStore.state.pageTranslationStatus.isTranslationPossible &&
                         isWideScreen &&
                         FxNimbus.features.translations.value().mainFlowToolbarEnabled &&
                         !translateShortcutEnabled
                 },
                 ToolbarActionConfig(ToolbarAction.Share) {
-                    isWideScreen && !tabStripEnabled && !shareShortcutEnabled
+                    SUBZERO_SHOW_PAGE_SHORTCUTS && isWideScreen && !tabStripEnabled && !shareShortcutEnabled
                 },
             )
             .filter { config ->
@@ -884,15 +926,16 @@ class BrowserToolbarMiddleware(
         val isWideWindow = isWideScreen()
         val isTallWindow = isTallScreen()
         val shouldUseExpandedToolbar = settings.shouldUseExpandedToolbar
-        val primarySlotAction = ShortcutType.fromValue(settings.activeSimpleToolbarShortcutKey)?.toToolbarAction()
+        // Subzero: Quetta-style end actions: ad blocker extension, desktop site, tabs and menu.
+        val showAdBlocker = isWideWindow && isSubzeroAdBlockerButtonAvailable()
+        if (showAdBlocker) {
+            loadSubzeroAdBlockerIcon()
+        }
 
         val configs =
             listOfNotNull(
-                primarySlotAction?.let {
-                    ToolbarActionConfig(it, true) {
-                        !shouldUseExpandedToolbar || !isTallWindow || isWideWindow
-                    }
-                },
+                ToolbarActionConfig(ToolbarAction.SubzeroAdBlocker) { showAdBlocker },
+                ToolbarActionConfig(ToolbarAction.SubzeroDesktopMode) { isWideWindow },
                 ToolbarActionConfig(ToolbarAction.TabCounter) {
                     !shouldUseExpandedToolbar || !isTallWindow || isWideWindow
                 },
@@ -1041,6 +1084,41 @@ class BrowserToolbarMiddleware(
                     updateNavigationActions(store)
                 }
         }
+    }
+
+    private fun observeSubzeroToolbarUpdates(store: Store<BrowserToolbarState, BrowserToolbarAction>) {
+        browserStore.observeWhileActive {
+            distinctUntilChangedBy { state ->
+                val extension = state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+                Triple(
+                    extension?.enabled to (extension?.browserAction != null),
+                    state.selectedTab?.content?.desktopMode,
+                    state.selectedTab?.extensionState?.get(SubzeroAdBlocker.UBLOCK_ID)?.browserAction?.badgeText,
+                )
+            }
+                .collect {
+                    updateEndBrowserActions(store)
+                }
+        }
+    }
+
+    private var subzeroAdBlockerIcon: Drawable? = null
+
+    private suspend fun loadSubzeroAdBlockerIcon(): Drawable? {
+        subzeroAdBlockerIcon?.let { return it }
+        val loadIcon = browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]?.browserAction?.loadIcon ?: return null
+        val sizePx = uiContext.resources.getDimensionPixelSize(R.dimen.subzero_toolbar_extension_icon_size)
+        val bitmap = runCatching { loadIcon(sizePx) }.getOrNull() ?: return null
+        return BitmapDrawable(uiContext.resources, bitmap).also { subzeroAdBlockerIcon = it }
+    }
+
+    private fun isSubzeroAdBlockerButtonAvailable(): Boolean {
+        val extension = browserStore.state.extensions[SubzeroAdBlocker.UBLOCK_ID]
+        val isPrivate = browsingModeManager.mode.isPrivate
+        return extension != null &&
+            extension.enabled &&
+            extension.browserAction != null &&
+            (!isPrivate || extension.allowedInPrivateBrowsing)
     }
 
     private fun observeMenuHighlightChanges(store: Store<BrowserToolbarState, BrowserToolbarAction>) {
@@ -1298,6 +1376,8 @@ class BrowserToolbarMiddleware(
         Share,
         Homepage,
         Summarize,
+        SubzeroAdBlocker,
+        SubzeroDesktopMode,
     }
 
     private data class ToolbarActionConfig(
@@ -1571,6 +1651,42 @@ class BrowserToolbarMiddleware(
                     drawableResId = iconsR.drawable.mozac_ic_home_24,
                     contentDescription = R.string.browser_menu_homepage,
                     onClick = HomepageClicked(source),
+                )
+
+            ToolbarAction.SubzeroAdBlocker -> {
+                val icon = subzeroAdBlockerIcon
+                if (icon != null) {
+                    ActionButton(
+                        drawable = icon,
+                        shouldTint = false,
+                        contentDescription = uiContext.getString(R.string.subzero_adblock),
+                        onClick = SubzeroToolbarActions.AdBlockerExtensionClicked,
+                    )
+                } else {
+                    ActionButtonRes(
+                        drawableResId = iconsR.drawable.mozac_ic_shield_checkmark_24,
+                        contentDescription = R.string.subzero_adblock,
+                        onClick = SubzeroToolbarActions.AdBlockerExtensionClicked,
+                    )
+                }
+            }
+
+            ToolbarAction.SubzeroDesktopMode ->
+                ActionButtonRes(
+                    drawableResId =
+                        if (browserStore.state.selectedTab?.content?.desktopMode == true) {
+                            iconsR.drawable.mozac_ic_device_desktop_fill_24
+                        } else {
+                            R.drawable.ic_sz_desktop_off_24
+                        },
+                    contentDescription = R.string.browser_menu_desktop_site,
+                    state =
+                        if (browserStore.state.selectedTab?.content?.desktopMode == true) {
+                            ActionButton.State.ACTIVE
+                        } else {
+                            ActionButton.State.DEFAULT
+                        },
+                    onClick = SubzeroToolbarActions.DesktopModeClicked,
                 )
 
             ToolbarAction.Summarize ->

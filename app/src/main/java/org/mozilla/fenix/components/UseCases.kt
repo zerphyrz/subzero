@@ -165,7 +165,7 @@ class UseCases(
             tabsUseCases = tabsUseCases,
             loadUrlUseCase = sessionUseCases.loadUrl,
             searchUseCases = searchUseCases,
-            homepageTitle = context.getString(R.string.tab_tray_homepage_tab),
+            homepageTitle = context.getString(R.string.subzero_new_tab_title),
             profiler = engine.value.profiler,
         )
     }

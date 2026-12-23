@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import org.mozilla.fenix.subzero.SubzeroChrome.subzeroTabStripColor
+import org.mozilla.fenix.subzero.SubzeroChrome.subzeroToolbarColor
 import org.mozilla.fenix.wallpapers.WallpaperTheme
 
 /**
@@ -57,17 +59,20 @@ data class TabStripColors(
          *   wallpaper.
          */
         @Composable
+        @Suppress("UNUSED_PARAMETER")
         internal fun build(isOverEdgeToEdgeWallpaper: Boolean): TabStripColors =
-            if (isOverEdgeToEdgeWallpaper) edgeToEdgeWallpaper() else default()
+            // Subzero: the Quetta-style tab strip is always solid.
+            default()
 
         /** Returns the default [TabStripColors] instance. */
         @Composable
         fun default() =
             TabStripColors(
-                backgroundBrush = SolidColor(MaterialTheme.colorScheme.surface),
+                // Subzero: grey strip, the selected tab takes the (black) toolbar color and merges into it.
+                backgroundBrush = SolidColor(MaterialTheme.colorScheme.subzeroTabStripColor),
                 tabItemBackgroundColors =
                     TabColors(
-                        activeColor = MaterialTheme.colorScheme.surface,
+                        activeColor = MaterialTheme.colorScheme.subzeroToolbarColor,
                         inactiveColor = Color.Transparent,
                     ),
                 tabItemContentColors = defaultTabItemContentColors(),
@@ -98,7 +103,7 @@ data class TabStripColors(
         private fun defaultTabItemContentColors() =
             TabColors(
                 activeColor = MaterialTheme.colorScheme.onSurface,
-                inactiveColor = MaterialTheme.colorScheme.onSurface,
+                inactiveColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
         @Composable

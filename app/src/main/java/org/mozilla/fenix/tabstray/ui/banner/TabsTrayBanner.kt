@@ -6,6 +6,15 @@
 
 package org.mozilla.fenix.tabstray.ui.banner
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -154,7 +163,10 @@ fun TabsTrayBanner(
                 onAddToTabGroup = { onAction(TabGroupAction.AddToTabGroup) },
             )
         } else {
-            TabPageBanner(
+            SubzeroTabPageBanner(
+                searchIconVisible = state.searchIconVisible,
+                searchIconEnabled = state.searchIconEnabled,
+                onSearchClick = { onAction(TabsTrayAction.TabSearchClicked) },
                 selectedPage = state.selectedPage,
                 normalTabCount = state.normalTabsState.tabCount,
                 privateTabCount = state.privateBrowsing.tabs.size,
@@ -224,6 +236,135 @@ fun TabsTrayBanner(
  * @param onTabPageIndicatorClicked Invoked when the user clicks on a tab page button. Passes along the [Page] that was
  *   clicked.
  */
+/**
+ * Subzero's Quetta-style tabs tray header: search on the left, a segmented pill switching between normal tabs,
+ * tab groups and private tabs in the middle, and a close button on the right.
+ */
+@Suppress("LongParameterList", "LongMethod", "UNUSED_PARAMETER")
+@Composable
+private fun SubzeroTabPageBanner(
+    searchIconVisible: Boolean,
+    searchIconEnabled: Boolean,
+    onSearchClick: () -> Unit,
+    selectedPage: Page,
+    normalTabCount: Int,
+    privateTabCount: Int,
+    shouldShowTabGroupsPage: Boolean,
+    tabGroupCount: Int,
+    shouldShowTabGroupBadge: Boolean,
+    syncedTabCount: Int,
+    hasTabDataLoaded: Boolean,
+    onTabPageIndicatorClicked: (Page) -> Unit,
+) {
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest) {
+        Box(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .windowInsetsPadding(insets = TopAppBarDefaults.windowInsets)
+                    .height(64.dp)
+                    .padding(horizontal = 8.dp),
+        ) {
+            if (searchIconVisible) {
+                IconButton(
+                    onClick = onSearchClick,
+                    contentDescription = stringResource(id = R.string.tab_manager_open_tab_search),
+                    enabled = searchIconEnabled,
+                    modifier = Modifier.align(Alignment.CenterStart).testTag(TabsTrayTestTag.TAB_SEARCH_ICON),
+                ) {
+                    Icon(painterResource(iconsR.drawable.mozac_ic_search_24), null)
+                }
+            }
+
+            Row(
+                modifier =
+                    Modifier.align(Alignment.Center)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SubzeroPageSegment(
+                    selected = selectedPage == Page.NormalTabs,
+                    testTag = TabsTrayTestTag.NORMAL_TABS_PAGE_BUTTON,
+                    contentDescription =
+                        stringResource(R.string.tabs_header_normal_tabs_counter_title, normalTabCount.toString()),
+                    onClick = { onTabPageIndicatorClicked(Page.NormalTabs) },
+                ) { color ->
+                    TabCounter(tabCount = normalTabCount, showTabCount = hasTabDataLoaded, contentColor = color)
+                }
+
+                if (shouldShowTabGroupsPage) {
+                    SubzeroPageSegment(
+                        selected = selectedPage == Page.TabGroups,
+                        testTag = TabsTrayTestTag.TAB_GROUPS_PAGE_BUTTON,
+                        contentDescription =
+                            pluralStringResource(
+                                id = R.plurals.tabs_header_tab_group_counter_title,
+                                count = tabGroupCount,
+                                tabGroupCount,
+                            ),
+                        onClick = { onTabPageIndicatorClicked(Page.TabGroups) },
+                    ) { color ->
+                        BadgedIcon(
+                            painter = painterResource(iconsR.drawable.mozac_ic_tab_group_24),
+                            isHighlighted = shouldShowTabGroupBadge,
+                            tint = color,
+                        )
+                    }
+                }
+
+                SubzeroPageSegment(
+                    selected = selectedPage == Page.PrivateTabs,
+                    testTag = TabsTrayTestTag.PRIVATE_TABS_PAGE_BUTTON,
+                    contentDescription =
+                        stringResource(R.string.tabs_header_private_tabs_counter_title, privateTabCount.toString()),
+                    onClick = { onTabPageIndicatorClicked(Page.PrivateTabs) },
+                ) { color ->
+                    Icon(painterResource(iconsR.drawable.mozac_ic_private_mode_24), null, tint = color)
+                }
+            }
+
+            IconButton(
+                onClick = { backDispatcher?.onBackPressed() },
+                contentDescription = stringResource(id = R.string.subzero_close_tabs_tray),
+                modifier = Modifier.align(Alignment.CenterEnd),
+            ) {
+                Icon(painterResource(iconsR.drawable.mozac_ic_cross_24), null)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubzeroPageSegment(
+    selected: Boolean,
+    testTag: String,
+    contentDescription: String,
+    onClick: () -> Unit,
+    content: @Composable (Color) -> Unit,
+) {
+    val contentColor =
+        if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+    Box(
+        modifier =
+            Modifier.size(width = 52.dp, height = 40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+                .clickable(onClick = onClick)
+                .testTag(testTag)
+                .semantics {
+                    this.contentDescription = contentDescription
+                    this.selected = selected
+                },
+        contentAlignment = Alignment.Center,
+    ) {
+        content(contentColor)
+    }
+}
+
 @Suppress("LongParameterList")
 @Composable
 private fun TabPageBanner(

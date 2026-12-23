@@ -5,6 +5,24 @@
 package org.mozilla.fenix.components.menu
 
 import android.app.Dialog
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import mozilla.appservices.places.BookmarkRoot
+import mozilla.components.browser.state.selector.selectedTab
+import org.mozilla.fenix.NavGraphDirections
+import org.mozilla.fenix.browser.browsingmode.BrowsingMode
+import org.mozilla.fenix.components.appstate.AppAction
+import org.mozilla.fenix.components.menu.configuration.FenixMenuItem
+import org.mozilla.fenix.components.menu.store.MenuAction
+import org.mozilla.fenix.subzero.SubzeroAdBlocker
+import org.mozilla.fenix.subzero.SubzeroCustomizeActivity
+import org.mozilla.fenix.subzero.SubzeroExtensionItem
+import org.mozilla.fenix.subzero.SubzeroMenu
+import org.mozilla.fenix.subzero.SubzeroMenuModel
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
@@ -102,6 +120,7 @@ private const val HIDING_FRICTION = 0.9f
 private const val MENU_ANIMATION_DURATION = 300L
 private const val MENU_ANIMATION_START_OFFSET_RATIO = 0.2f
 private const val PRIVATE_HOME_MENU_BACKGROUND_ALPHA = 100
+private const val SUBZERO_EXTENSION_ICON_DP = 24
 
 /** A bottom sheet fragment hosting the customizable menu. */
 class MenuFragment : BottomSheetDialogFragment() {
@@ -259,11 +278,15 @@ class MenuFragment : BottomSheetDialogFragment() {
                             bottomEnd = CornerSize(0.dp),
                         ),
                 ) {
-                    Menu(
-                        store = menuStore,
-                        modifier = Modifier.testTag(MenuTestTag.MAIN_MENU),
-                        onHeaderDarkBackgroundChanged = { isHeaderDark = it },
-                    )
+                    if (args.accessPoint == MenuAccessPoint.Browser || args.accessPoint == MenuAccessPoint.Home) {
+                        SubzeroMenu(model = rememberSubzeroMenuModel())
+                    } else {
+                        Menu(
+                            store = menuStore,
+                            modifier = Modifier.testTag(MenuTestTag.MAIN_MENU),
+                            onHeaderDarkBackgroundChanged = { isHeaderDark = it },
+                        )
+                    }
                 }
 
                 CustomizeMenuPopupContainer(
@@ -342,6 +365,128 @@ class MenuFragment : BottomSheetDialogFragment() {
             }
 
         return orientationMaxHeight - topBarHeight
+    }
+
+    /** Subzero: builds the model of the Quetta-style menu for the current tab. */
+    @Composable
+    private fun rememberSubzeroMenuModel(): SubzeroMenuModel {
+        val components = requireComponents
+        val context = requireContext()
+        val host = remember { DefaultMenuHost(findNavController()) }
+        val tab = remember { components.core.store.state.selectedTab }
+        val isBrowsing = args.accessPoint == MenuAccessPoint.Browser && tab != null
+        val extensions by produceState(initialValue = emptyList<SubzeroExtensionItem>()) {
+            value = loadSubzeroExtensions(host)
+        }
+
+        return SubzeroMenuModel(
+            isBrowsing = isBrowsing,
+            canGoForward = tab?.content?.canGoForward == true,
+            isDesktopSite = tab?.content?.desktopMode == true,
+            adBlockEnabled = SubzeroAdBlocker.isEnabled(context),
+            extensions = extensions,
+            onFavorites = { host.navigate(NavGraphDirections.actionGlobalBookmarkFragment(BookmarkRoot.Mobile.id)) },
+            onHistory = { host.navigate(NavGraphDirections.actionGlobalHistoryFragment()) },
+            onDownloads = { host.navigate(NavGraphDirections.actionGlobalDownloadsFragment()) },
+            onPrivateTab = {
+                (requireActivity() as HomeActivity).browsingModeManager.mode = BrowsingMode.Private
+                if (components.settings.enableHomepageAsNewTab) {
+                    components.useCases.fenixBrowserUseCases.addNewHomepageTab(private = true)
+                }
+                host.navigate(NavGraphDirections.actionGlobalHome(focusOnAddressBar = true))
+            },
+            onAdBlockChanged = { SubzeroAdBlocker.setEnabled(context, it) },
+            onDesktopSiteChanged = { enable ->
+                tab?.let { components.useCases.sessionUseCases.requestDesktopSite(enable, it.id) }
+                host.dismiss()
+            },
+            onFindInPage = {
+                host.dismiss()
+                components.appStore.dispatch(AppAction.FindInPageAction.FindInPageStarted)
+            },
+            onCustomize = {
+                host.dismiss()
+                startActivity(Intent(context, SubzeroCustomizeActivity::class.java))
+            },
+            onSettings = { host.navigate(NavGraphDirections.actionGlobalSettingsFragment()) },
+            onForward = {
+                tab?.let { components.useCases.sessionUseCases.goForward(it.id) }
+                host.dismiss()
+            },
+            onAddFavorite = {
+                val url = tab?.content?.url
+                if (url != null) {
+                    val title = tab?.content?.title.orEmpty()
+                    val addBookmark = components.useCases.bookmarksUseCases.addBookmark
+                    val appContext = context.applicationContext
+                    components.applicationScope.launch(Dispatchers.Main) {
+                        addBookmark(url = url, title = title)
+                        Toast.makeText(appContext, "Added to Favorites", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                host.dismiss()
+            },
+            onQuit = {
+                if (components.settings.shouldDeleteBrowsingDataOnQuit) {
+                    buildMenuItemProvidersFactory()
+                        .buildProviderFor(FenixMenuItem.Quit)
+                        .onEvent(MenuAction.DeleteBrowsingDataAndQuit, host)
+                } else {
+                    host.dismiss()
+                    requireActivity().finishAndRemoveTask()
+                }
+            },
+            onReload = {
+                tab?.let { components.useCases.sessionUseCases.reload(it.id) }
+                host.dismiss()
+            },
+            onManageExtensions = { host.navigate(NavGraphDirections.actionGlobalAddonsManagementFragment()) },
+        )
+    }
+
+    /** Subzero: the installed extensions with their toolbar action, for the extensions sheet. */
+    private suspend fun loadSubzeroExtensions(host: MenuHost): List<SubzeroExtensionItem> {
+        val components = requireComponents
+        val state = components.core.store.state
+        val tab = state.selectedTab
+        val iconSize = SUBZERO_EXTENSION_ICON_DP.dpToPx(resources.displayMetrics)
+        val addonIcons =
+            try {
+                withContext(Dispatchers.IO) { components.addonManager.getAddons() }
+                    .filter { it.isInstalled() }
+                    .associate { it.id to it.installedState?.icon }
+            } catch (e: Exception) {
+                emptyMap()
+            }
+
+        return state.extensions.values
+            .filterNot { it.isBuiltIn }
+            .sortedBy { (it.name ?: it.id).lowercase() }
+            .map { ext ->
+                val override = tab?.extensionState?.get(ext.id)?.browserAction
+                val action = ext.browserAction?.copyWithOverride(override)
+                val icon =
+                    addonIcons[ext.id]
+                        ?: try {
+                            action?.loadIcon?.invoke(iconSize)
+                        } catch (e: Exception) {
+                            null
+                        }
+                SubzeroExtensionItem(
+                    id = ext.id,
+                    name = ext.name ?: ext.id,
+                    icon = icon,
+                    enabled = ext.enabled,
+                    onClick = {
+                        if (ext.enabled && action != null) {
+                            host.dismiss()
+                            action.onClick()
+                        } else {
+                            host.navigate(NavGraphDirections.actionGlobalAddonsManagementFragment())
+                        }
+                    },
+                )
+            }
     }
 
     private fun buildMenuItemProvidersFactory(): MenuItemProvidersFactory {

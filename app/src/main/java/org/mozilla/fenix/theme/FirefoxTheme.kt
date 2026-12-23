@@ -4,7 +4,12 @@
 
 package org.mozilla.fenix.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.platform.LocalContext
+import mozilla.components.compose.base.utils.inComposePreview
+import org.mozilla.fenix.subzero.SubzeroSettings
+import org.mozilla.fenix.subzero.subzeroColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -39,24 +44,45 @@ fun FirefoxTheme(
     theme: Theme = getThemeProvider().provideTheme(),
     content: @Composable () -> Unit,
 ) {
+    // Subzero: the user's accent / background choice applies everywhere, private tabs included.
+    val subzero = if (inComposePreview) null else SubzeroSettings.get(LocalContext.current)
+    val isPrivate = theme == Theme.Private
+    val systemDark = isSystemInDarkTheme()
+    val resolvedTheme =
+        when {
+            subzero == null || !isPrivate -> theme
+            subzero.privateUsesNormalTheme -> if (systemDark) Theme.Dark else Theme.Light
+            else -> Theme.Dark
+        }
+
     val colors: AcornColors =
-        when (theme) {
+        when (resolvedTheme) {
             Theme.Light -> lightColorPalette
             Theme.Dark -> darkColorPalette
             Theme.Oled -> oledColorPalette
             Theme.Private -> privateColorPalette
         }
 
-    val colorScheme: ColorScheme =
-        when (theme) {
+    val baseColorScheme: ColorScheme =
+        when (resolvedTheme) {
             Theme.Light -> acornLightColorScheme()
             Theme.Dark -> acornDarkColorScheme()
             Theme.Oled -> acornOledColorScheme()
             Theme.Private -> acornPrivateColorScheme()
         }
 
+    val colorScheme: ColorScheme =
+        subzero?.let {
+            subzeroColorScheme(
+                base = baseColorScheme,
+                accent = it.accentFor(isPrivate),
+                background = it.backgroundFor(isPrivate),
+                isLight = resolvedTheme == Theme.Light,
+            )
+        } ?: baseColorScheme
+
     val gradients: AcornGradientScheme =
-        when (theme) {
+        when (resolvedTheme) {
             Theme.Light -> lightAcornGradientScheme
             Theme.Dark -> darkAcornGradientScheme
             Theme.Oled -> oledAcornGradientScheme
@@ -64,7 +90,7 @@ fun FirefoxTheme(
         }
 
     val tabGroupColors: TabGroupColorPalette =
-        when (theme) {
+        when (resolvedTheme) {
             Theme.Light -> TabGroupColorPalette.lightPalette
             Theme.Dark -> TabGroupColorPalette.darkPalette
             Theme.Oled -> TabGroupColorPalette.oledPalette

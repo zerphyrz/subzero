@@ -708,6 +708,13 @@
 
         </activity>
 
+        <activity
+            android:name=".subzero.SubzeroCustomizeActivity"
+            android:exported="false"
+            android:label="Customize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/NormalTheme" />
+
         <activity android:name=".widget.VoiceSearchActivity"
             android:theme="@style/Theme.AppCompat.Translucent"
             android:taskAffinity=""

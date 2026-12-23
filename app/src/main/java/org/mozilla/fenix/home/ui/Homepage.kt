@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import org.mozilla.fenix.subzero.SubzeroStartBackdrop
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -141,6 +142,8 @@ internal fun Homepage(
     var shortcutsDialogState by remember { mutableStateOf<DialogState>(DialogState.Closed) }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        // Subzero: the user's animated start page backdrop (starfield, aurora, glow), behind everything else.
+        SubzeroStartBackdrop()
         Column(
             modifier =
                 Modifier.fillMaxSize()

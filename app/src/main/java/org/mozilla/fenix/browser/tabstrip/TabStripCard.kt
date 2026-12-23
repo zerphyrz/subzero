@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -41,10 +42,11 @@ fun TabStripCard(
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     elevation: Dp = defaultTabStripCardElevation,
     border: BorderStroke? = null,
+    shape: Shape = RoundedCornerShape(AcornCorners.full),
     content: @Composable () -> Unit,
 ) {
     Card(
-        shape = RoundedCornerShape(AcornCorners.full),
+        shape = shape,
         colors = CardDefaults.cardColors(containerColor = backgroundColor),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
         border = border,

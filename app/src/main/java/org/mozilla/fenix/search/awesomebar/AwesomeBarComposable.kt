@@ -5,6 +5,11 @@
 package org.mozilla.fenix.search.awesomebar
 
 import androidx.compose.foundation.background
+import mozilla.components.compose.browser.awesomebar.AwesomeBarDefaults
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -77,6 +82,9 @@ private const val AWESOMEBAR_MAX_WIDTH = 600
  * Cap the width of the awesomebar content to [AcornWindowSize.Small] and center it in the available space as a staged
  * rollout change.
  */
+/** Subzero: the suggestions dropdown is about as wide as the address bar on tablets. */
+private const val SUBZERO_SUGGESTIONS_MAX_WIDTH = 980
+
 private fun Modifier.awesomeBarContentWidth(useAddressBarFocusMode: Boolean) =
     if (useAddressBarFocusMode) {
         fillMaxWidth().wrapContentWidth(align = Alignment.CenterHorizontally).widthIn(max = AWESOMEBAR_MAX_WIDTH.dp)
@@ -210,9 +218,10 @@ class AwesomeBarComposable(
                 )
             }
             if (state.shouldShowSearchSuggestions) {
+                // Subzero: Quetta-style dropdown card over the page instead of a full-screen list.
                 Box(
                     modifier =
-                        modifier.background(MaterialTheme.colorScheme.surface).fillMaxSize().pointerInput(
+                        modifier.fillMaxSize().pointerInput(
                             WindowInsets.isImeVisible
                         ) {
                             detectTapGestures(
@@ -232,8 +241,28 @@ class AwesomeBarComposable(
                             else -> null
                         }
 
-                    Box(modifier = Modifier.awesomeBarContentWidth(showCurrentTabData)) {
+                    Box(
+                        modifier =
+                            Modifier.align(
+                                    if (orientation == AwesomeBarOrientation.BOTTOM) {
+                                        Alignment.BottomCenter
+                                    } else {
+                                        Alignment.TopCenter
+                                    }
+                                )
+                                .fillMaxWidth()
+                                .wrapContentWidth(align = Alignment.CenterHorizontally)
+                                .widthIn(max = SUBZERO_SUGGESTIONS_MAX_WIDTH.dp)
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                                .shadow(elevation = 8.dp, shape = RoundedCornerShape(24.dp))
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                .padding(vertical = 8.dp)
+                                // Taps inside the card must not dismiss the search.
+                                .pointerInput(Unit) { detectTapGestures {} },
+                    ) {
                         AwesomeBar(
+                            colors = AwesomeBarDefaults.colors(background = Color.Transparent),
                             text = state.query,
                             currentTabData = currentTabDetailsToShow,
                             providers = state.searchSuggestionsProviders,

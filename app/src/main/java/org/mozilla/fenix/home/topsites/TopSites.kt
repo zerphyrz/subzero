@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -78,8 +79,8 @@ import org.mozilla.fenix.wallpapers.WallpaperState
 const val TOP_SITES_ITEM_SIZE = 84
 
 internal const val TOP_SITES_PER_ROW = 4
-internal const val TOP_SITES_FAVICON_CARD_SIZE = 60
-internal const val TOP_SITES_FAVICON_SIZE = 36
+internal const val TOP_SITES_FAVICON_CARD_SIZE = 64
+internal const val TOP_SITES_FAVICON_SIZE = 38
 
 /**
  * A list of top sites.
@@ -491,9 +492,10 @@ private fun TopSiteFaviconCard(
                     testTag = TOP_SITE_CARD_FAVICON
                 }
                 .size(faviconCardSize),
-        shape = CircleShape,
+        // Subzero: Quetta-style rounded-square shortcut tiles.
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = backgroundColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),

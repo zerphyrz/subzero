@@ -259,6 +259,7 @@ import org.mozilla.fenix.tabgroups.strip.redux.TabGroupsStripStore
 import org.mozilla.fenix.tabgroups.strip.redux.TabGroupsStripTelemetryMiddleware
 import org.mozilla.fenix.tabstray.ext.toDisplayTitle
 import org.mozilla.fenix.tabstray.redux.state.Page
+import org.mozilla.fenix.subzero.SubzeroFullscreenExitButton
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.theme.ThemeManager
 import org.mozilla.fenix.utils.allowUndo
@@ -1600,7 +1601,47 @@ abstract class BaseBrowserFragment :
                 (awesomeBarComposable ?: buildAwesomeBar(activity, toolbarStore, modifier)).SearchSuggestions()
             },
             navigationBarContent = browserNavigationBar?.asComposable(),
+            onSubzeroSwipeUp = if (customTabSessionId == null) ::enterSubzeroFullscreen else null,
         )
+    }
+
+    /** Subzero's Quetta-style fullscreen: the "exit fullscreen" overlay while it is on. */
+    private var subzeroFullscreenOverlay: View? = null
+
+    private val isInSubzeroFullscreen: Boolean
+        get() = subzeroFullscreenOverlay != null
+
+    /** Hides the tab strip and toolbar so the page uses the whole screen (Quetta: drag the toolbar up). */
+    private fun enterSubzeroFullscreen() {
+        val context = context ?: return
+        if (isInSubzeroFullscreen || fullScreenFeature.get()?.isFullScreen == true) return
+        if (requireComponents.appStore.state.searchState.isSearchActive) return
+
+        expandBrowserView()
+        val overlay =
+            ComposeView(context).apply {
+                setContent {
+                    FirefoxTheme {
+                        SubzeroFullscreenExitButton(onExit = ::exitSubzeroFullscreen)
+                    }
+                }
+            }
+        binding.browserLayout.addView(
+            overlay,
+            CoordinatorLayout.LayoutParams(
+                    CoordinatorLayout.LayoutParams.MATCH_PARENT,
+                    CoordinatorLayout.LayoutParams.MATCH_PARENT,
+                )
+                .apply { gravity = Gravity.BOTTOM or Gravity.END },
+        )
+        subzeroFullscreenOverlay = overlay
+    }
+
+    private fun exitSubzeroFullscreen() {
+        val overlay = subzeroFullscreenOverlay ?: return
+        subzeroFullscreenOverlay = null
+        binding.browserLayout.removeView(overlay)
+        collapseBrowserView()
     }
 
     /** Build the TabStrip [View] for when the TabStrip is to be shown alone at the top of the screen. */
@@ -1648,7 +1689,8 @@ abstract class BaseBrowserFragment :
         settings: org.mozilla.fenix.utils.Settings,
     ): @Composable () -> Unit = {
         val isSearchActive = appStore.observeAsComposableState { it.searchState.isSearchActive }.value
-        if (!isSearchActive) {
+        // Subzero: like Quetta, the top tab strip stays visible while typing in the address bar.
+        if (!isSearchActive || settings.shouldShowTabStripAtTop) {
             BrowserTabStripContent(appStore, settings)
         }
     }
@@ -2239,6 +2281,10 @@ abstract class BaseBrowserFragment :
 
     @CallSuper
     override fun onBackPressed(): Boolean {
+        if (isInSubzeroFullscreen) {
+            exitSubzeroFullscreen()
+            return true
+        }
         return findInPageIntegration.onBackPressed() ||
             fullScreenFeature.onBackPressed() ||
             promptsFeature.onBackPressed() ||
@@ -2525,7 +2571,7 @@ abstract class BaseBrowserFragment :
 
     @VisibleForTesting
     internal fun reinitializeEngineView() {
-        val isFullscreen = fullScreenFeature.get()?.isFullScreen == true
+        val isFullscreen = fullScreenFeature.get()?.isFullScreen == true || isInSubzeroFullscreen
         val shouldToolbarsBeHidden = isFullscreen || !webAppToolbarShouldBeVisible
         val topToolbarHeight = getTopToolbarHeight(includeTabStripIfAvailable = customTabSessionId == null)
         val bottomToolbarHeight =
@@ -2545,6 +2591,7 @@ abstract class BaseBrowserFragment :
      * Dereference these views when the fragment view is destroyed to prevent memory leaks
      */
     override fun onDestroyView() {
+        subzeroFullscreenOverlay = null
         super.onDestroyView()
 
         // Diagnostic breadcrumb for "Display already aquired" crash:

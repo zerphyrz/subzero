@@ -7,9 +7,9 @@
 -->
 
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <!-- App name for private browsing mode. %s is the name of the app (for example "Firefox"). -->
+  <!-- App name for private browsing mode. %s is the name of the app (for example "Subzero"). -->
   <string name="app_name_private_5">ڈکوئ %s</string>
-  <!-- App name for private browsing mode. %s is the name of the app (for example "Firefox"). -->
+  <!-- App name for private browsing mode. %s is the name of the app (for example "Subzero"). -->
   <string name="app_name_private_4">%s (ڈکوئ)</string>
   <!--
     Home Fragment
@@ -33,7 +33,7 @@
   <string name="tab_search_hint">ٹیب اتے پٹبو</string>
   <!-- The header text displayed on the private tabs page when no private tabs are open -->
   <string name="tab_manager_empty_private_tabs_page_header">ڈکوئ ویبگشت</string>
-  <!-- The supplementary text displayed on the private tabs page when no private tabs are open. %1$s is the name of the app (for example "Firefox") -->
+  <!-- The supplementary text displayed on the private tabs page when no private tabs are open. %1$s is the name of the app (for example "Subzero") -->
   <string name="tab_manager_empty_private_tabs_page_description">%1$s نما ہچو تاریخچہ و کوکیز یات تخپک، ولہپوسکنا تشانیک خوندی مریرہ.</string>
   <!-- The header text displayed on the normal tabs page when no normal tabs are open -->
   <string name="tab_manager_empty_normal_tabs_page_header">پٹنگ شروع کننگ کن پوسکنو ٹیب اس ملبو</string>
@@ -65,8 +65,8 @@
   <string name="home_bookmarks_show_all_content_description">نشانی تے نشان ایتبو</string>
   <!-- Text for the menu button to remove a recently saved bookmark from the user's home screen -->
   <string name="home_bookmarks_menu_item_remove">مٹائفبو</string>
-  <!-- About content. %1$s is the name of the app (for example "Firefox"). -->
-  <string name="about_content" tools:ignore="BrandUsage">دا %1$s اے Mozilla جوڈ کرینے۔</string>
+  <!-- About content. %1$s is the name of the app (for example "Subzero"). -->
+  <string name="about_content" tools:ignore="BrandUsage">دا %1$s اے zerphyrz جوڈ کرینے۔</string>
   <!--
     Private Browsing
 
@@ -81,7 +81,7 @@
   <string name="felt_privacy_desc_card_title">دا ڈیوائس ٹی ہچ او رند الپہ بو</string>
   <!--
     Description of private browsing mode displayed to users on the homepage when they enable private mode.
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="felt_privacy_info_card_subtitle_3">ارا وخت نم تینا کل ڈکوئ ٹیباتے بند کیرے %1$s نما کل کوکیزاتے، تاریخچہ، و ویب ڈس ڈیٹا اے مٹائفک.</string>
   <!--
@@ -214,12 +214,12 @@
   <string name="browser_menu_homepage">مون پنہ</string>
   <!--
     Browser menu button shown in custom tabs that opens the current tab in Fenix
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="browser_menu_open_in_fenix">%1$s ٹی ملبو</string>
   <!--
     Browser menu text shown in custom tabs to indicate this is a Fenix tab
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="browser_menu_powered_by2">مون اتوک %1$s ان</string>
   <!-- Browser menu button to put the current page in reader mode -->
@@ -266,12 +266,12 @@
   <string name="browser_menu_print_2">چاپ</string>
   <!--
     Browser menu label for the Delete browsing data on quit feature.
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="browser_menu_delete_browsing_data_on_quit">%1$s اے بند کبو</string>
   <!--
     Content description for a banner within the menu which prompt the user to make this app their default browser.
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="browser_menu_default_banner_title">دا %1$s اے تینا اصل جوڑ کبو</string>
   <!-- Label text within the set as default banner -->
@@ -314,7 +314,7 @@
   <string name="preferences_page_summaries">پنہ غاتا گونڈیک</string>
   <!-- Link text for learning more about AI controls -->
   <string name="ai_controls_learn_more">پین ہیل کبو</string>
-  <!-- Description for the block AI enhancements toggle. %s is the name of the app (for example "Firefox"). -->
+  <!-- Description for the block AI enhancements toggle. %s is the name of the app (for example "Subzero"). -->
   <string name="ai_controls_block_ai_description">توننگ نا مطلب اے کہ نم %s ٹی پوسکنا یا داسکان نا AI نا بہتری تے، یا اوفتا بابت پاپ اپ اتے خنپرے.</string>
   <!-- Title for the translations AI feature toggle -->
   <string name="ai_controls_translations_title">مٹ اک</string>
@@ -371,7 +371,7 @@
   <string name="search_engine_selector_content_description">%s: پٹ و پال اینجن گچین کروک</string>
   <!-- Text for the snackbar shown to confirm the deletion of a single browsing history item. %1$s is the shortened URL of the deleted history entry or the the actual deleted search term. Only one such item is deleted at a time. -->
   <string name="search_suggestions_delete_history_item_snackbar">%1$s تاریخچہ ان مٹائفنگا</string>
-  <!-- Button in the app links prompt that keeps the user in the browser instead of opening the external app. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Button in the app links prompt that keeps the user in the browser instead of opening the external app. %1$s is the name of the app (for example "Subzero"). -->
   <string name="applinks_prompt_negative_button">%1$s ٹی اڈ کننگ</string>
   <!--
     Home onboarding
@@ -379,36 +379,36 @@
     Content description (not visible, for screen readers etc.): Close button for the home onboarding dialog
   -->
   <string name="onboarding_home_content_description_close_button">بند</string>
-  <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Firefox" should NOT be translated. -->
-  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Firefox اے بہتر کننگ کن نن تون کمک کبو</string>
+  <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Subzero" should NOT be translated. -->
+  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Subzero اے بہتر کننگ کن نن تون کمک کبو</string>
   <!-- Title for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_title">تینٹ پننگ نا رپورٹ اتے رائ کے</string>
   <!-- Description for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_description">پننگ نا رپورٹ اک ننے ویبگشت کروک نا ویل اتا تشخیص و جوان کننگ کن الرہ. رپورٹ اتیٹی ذاتی یا حساس ڈیٹا مننگ کیک.</string>
   <!-- Learn more link for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_learn_more_2">پین ہیل کبو</string>
-  <!-- Title for the startup crash page. %s is the name of the app (for example "Firefox") -->
+  <!-- Title for the startup crash page. %s is the name of the app (for example "Subzero") -->
   <string name="startup_crash_title">%s اے پدا ملوی تمک</string>
-  <!-- Body text for the startup crash page. %s is the name of the app (for example "Firefox") -->
+  <!-- Body text for the startup crash page. %s is the name of the app (for example "Subzero") -->
   <string name="startup_crash_body">%s اے ملنگ ٹے مسعلہ اس مس۔\n\nپننگ نا رپرٹ اے رای کننگ ان براوزر نا مسئلہ گا ے درست و حل کننگ ٹی ننے کمک مریک۔ رپورٹ اتے ٹی زاتی و حساس ڈیٹا مننگ کیک۔</string>
   <!-- Button text to submit a startup crash report -->
   <string name="startup_crash_positive">پننگ نا رپورٹ اے رائی کر</string>
   <!-- Button text to continue and not send a startup crash report -->
   <string name="startup_crash_negative">آ خا منت واری</string>
-  <!-- Button text to reopen firefox after the crash is processed %s is the name of the app (for example "Firefox") -->
+  <!-- Button text to reopen firefox after the crash is processed %s is the name of the app (for example "Subzero") -->
   <string name="startup_crash_restart">ولدا مل %s</string>
   <string name="onboarding_preferences_dialog_usage_data_learn_more_2">پین ہیل کبو</string>
   <!-- Positive button label for the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_positive_button">مس</string>
-  <!-- Terms of service onboarding title card label. 'Firefox' intentionally hardcoded here -->
-  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">Firefox ٹی ببوخیرٹ</string>
+  <!-- Terms of service onboarding title card label. 'Subzero' intentionally hardcoded here -->
+  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">Subzero ٹی ببوخیرٹ</string>
   <!-- Terms of use (ToU) onboarding redesign title. -->
   <string name="onboarding_redesign_tou_title" tools:ignore="UnusedResources">کل آن جوان Android ویبگشت کروک اے ملبو</string>
   <!--
-    Terms of use (ToU) second body text. 'Firefox' is intentionally hardcoded.
+    Terms of use (ToU) second body text. 'Subzero' is intentionally hardcoded.
     %1$s is replaced by an active link, using onboarding_redesign_tou_body_two_link_text as text (“Privacy Notice”).
   -->
-  <string name="onboarding_redesign_tou_body_two" tools:ignore="BrandUsage,UnusedResources">دا Firefox نما رازداری نا خیال تخک. ننا %1$s ٹی پین ہیل کبو.</string>
+  <string name="onboarding_redesign_tou_body_two" tools:ignore="BrandUsage,UnusedResources">دا Subzero نما رازداری نا خیال تخک. ننا %1$s ٹی پین ہیل کبو.</string>
   <!-- Used as text for the link in onboarding_redesign_tou_body_two. -->
   <string name="onboarding_redesign_tou_body_two_link_text" tools:ignore="UnusedResources">رازداری نا نوٹس</string>
   <!-- Terms of use (ToU) onboarding page continue button label. -->
@@ -423,8 +423,8 @@
   <string name="onboarding_marketing_redesign_positive_button" tools:ignore="UnusedResources">پکا</string>
   <!-- Set to default browser onboarding redesign body. -->
   <string name="onboarding_redesign_set_default_browser_body" tools:ignore="UnusedResources">اسہ دو خلنگ اس کمپنی تے نما کلک اتا جاسوسی کننگ ان توننگ ٹی کمک کیک.</string>
-  <!-- Sync onboarding redesign title. 'Firefox' is intentionally hardcoded. -->
-  <string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">ہر جا کہ Firefox استعمال کیرے ہمگام کبو</string>
+  <!-- Sync onboarding redesign title. 'Subzero' is intentionally hardcoded. -->
+  <string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">ہر جا کہ Subzero استعمال کیرے ہمگام کبو</string>
   <!-- Sync onboarding redesign body. -->
   <string name="onboarding_redesign_sync_body" tools:ignore="UnusedResources">نشانیک، ٹیباک، و کلیت لوزاتے ہر ڈیوائس ٹی البو. کل انکریپشن تون محفوظ.</string>
   <!-- Sync onboarding redesign positive button text. -->
@@ -444,10 +444,10 @@
   <!-- Terms of use (ToU) onboarding title. -->
   <string name="nova_onboarding_tou_title" tools:ignore="UnusedResources">آجو و گام اسے کن تیارمبو</string>
   <!--
-    Terms of use (ToU) onboarding body line two. 'Firefox' is intentionally hardcoded.
+    Terms of use (ToU) onboarding body line two. 'Subzero' is intentionally hardcoded.
     %1$s is replaced by an active link, using nova_onboarding_tou_body_line_2_link_text as text (“Privacy Notice”).
   -->
-  <string name="nova_onboarding_tou_body_line_2" tools:ignore="BrandUsage">دا Firefox نما رازداری نا خیال تخک. ننا %1$s ٹی پین ہیل کبو.</string>
+  <string name="nova_onboarding_tou_body_line_2" tools:ignore="BrandUsage">دا Subzero نما رازداری نا خیال تخک. ننا %1$s ٹی پین ہیل کبو.</string>
   <!-- Terms of use (ToU) onboarding body line two link text for nova_onboarding_tou_body_line_2. -->
   <string name="nova_onboarding_tou_body_line_2_link_text">رازداری نا نوٹس</string>
   <!-- "Set to default" onboarding title. -->
@@ -468,22 +468,22 @@
   <string name="nova_onboarding_sync_pairing_email_button">ای میل تون سائن ان کبو</string>
   <!-- Marketing onboarding body link text. -->
   <string name="nova_onboarding_marketing_body_link_text_1">پین ہیل کبو</string>
-  <!-- Marketing onboarding primary button text. 'Firefox' is intentionally hardcoded. -->
-  <string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Firefox اے کمک کبو</string>
+  <!-- Marketing onboarding primary button text. 'Subzero' is intentionally hardcoded. -->
+  <string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Subzero اے کمک کبو</string>
   <!-- Marketing onboarding primary button text. -->
   <string name="nova_onboarding_marketing_primary_button_text_3">جی آؤ</string>
   <!-- Marketing onboarding secondary button text. -->
   <string name="nova_onboarding_marketing_secondary_button_text" tools:ignore="UnusedResources">آ خا منت واری</string>
   <!-- Marketing onboarding secondary button text. -->
   <string name="nova_onboarding_marketing_secondary_button_text_2">اخہ</string>
-  <!-- Notifications onboarding subtitle. 'Firefox' is intentionally hardcoded. -->
-  <string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Firefox نا پوسکنا رازداری نا خاصیت اتے ہربو تاکہ نم ہمیشہ تیائبو کہ امر محفوظ سلیرے.</string>
+  <!-- Notifications onboarding subtitle. 'Subzero' is intentionally hardcoded. -->
+  <string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Subzero نا پوسکنا رازداری نا خاصیت اتے ہربو تاکہ نم ہمیشہ تیائبو کہ امر محفوظ سلیرے.</string>
   <!-- Notifications onboarding button. -->
   <string name="nova_onboarding_notifications_button">اعلاناتےملبو</string>
   <plurals name="nova_onboarding_customize_prompt_body" tools:ignore="UnusedResources">
     <!--
       Customize prompt onboarding body.
-      %1$s is replaced by the product name (for example "Firefox"),
+      %1$s is replaced by the product name (for example "Subzero"),
       %2$,d is replaced by the number of trackers blocked. The comma represents the thousand
       separator (e.g. 1,000 in English), and it will automatically use the correct character
       for your locale (don't change or remove it).
@@ -502,7 +502,7 @@
   <!--
     Search Widget
 
-    Content description for searching with a widget. %1$s is the name of the app (for example "Firefox").
+    Content description for searching with a widget. %1$s is the name of the app (for example "Subzero").
   -->
   <string name="search_widget_content_description_2">پوسکنو %1$s ٹیب اسے ٹی ملبو</string>
   <!-- Text preview for smaller sized widgets -->
@@ -529,7 +529,7 @@
   <string name="preferences_search">پٹبو</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">پٹ و پول نا اینجناک</string>
-  <!-- Settings item that adds the Firefox search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
+  <!-- Settings item that adds the Subzero search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
   <string name="preferences_search_widget_in_home_screen">پٹنگ نا ویجٹ اے ہوم اسکرین ٹی شاغبو</string>
   <!-- Settings item to add a search widget on the device's homescreen. -->
   <string name="preferences_add_search_widget_from_settings">ہوم اسکرین نا ویجٹ</string>
@@ -537,7 +537,7 @@
   <string name="preferences_rate">استار ایتبو Google Play ٹی</string>
   <!--
     Preference linking to about page for Fenix
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="preferences_about">باروٹ %1$s ئنا</string>
   <!-- Preference for settings related to changing the default browser -->
@@ -718,17 +718,17 @@
   <string name="alternative_app_icon_option_gradient_midnight">نن نیمہ</string>
   <!-- Title for the "Northern Lights" gradient alternative app icon variant in the icon picker screen. The app icon has a dynamic green, blue, and purple gradient background, resembling the aurora borealis. -->
   <string name="alternative_app_icon_option_gradient_northern_lights">شمالی رشناک</string>
-  <!-- Title for the "Retro 2004" themed alternative app icon variant in the icon picker screen. This app icon uses the classic Firefox logo from 2004. -->
+  <!-- Title for the "Retro 2004" themed alternative app icon variant in the icon picker screen. This app icon uses the classic Subzero logo from 2004. -->
   <string name="alternative_app_icon_option_retro_2004">ریٹرو 2004</string>
   <!-- Title for the "Pixelated" themed alternative app icon variant in the icon picker screen. This app icon features a pixel-art style, resembling retro 8-bit graphics. -->
   <string name="alternative_app_icon_option_pixelated">پکسلی</string>
-  <!-- Title for the "Cool" themed alternative app icon variant in the icon picker screen. The app icon uses a warm orange-to-yellow gradient background with a sleek, modern twist on the Firefox logo, giving it a fresh and stylish appearance. -->
+  <!-- Title for the "Cool" themed alternative app icon variant in the icon picker screen. The app icon uses a warm orange-to-yellow gradient background with a sleek, modern twist on the Subzero logo, giving it a fresh and stylish appearance. -->
   <string name="alternative_app_icon_option_cool">یخ</string>
   <!-- Title to show in alert when user selects an alternative app icon -->
   <string name="restart_warning_dialog_title">ایپ نا نشان اے بدل کیرے؟</string>
-  <!-- Message to warn users that applying an alternative app icon may require an app restart. Whether or not the app closes depends on what version of Android it is, so we use the word "may" instead of "will". %1$s is replaced by the brand name (e.g. Firefox). -->
+  <!-- Message to warn users that applying an alternative app icon may require an app restart. Whether or not the app closes depends on what version of Android it is, so we use the word "may" instead of "will". %1$s is replaced by the brand name (e.g. Subzero). -->
   <string name="restart_warning_dialog_body_2">ایپ بند مننگ کیک. %1$s اے پدا ملنگ کن تینا پوسکنا نشان اے دو خلبو.</string>
-  <!-- Message to warn users that applying an alternative app icon may require an app restart and will remove existing shortcuts because of the OS limitations. Whether or not the app closes depends on what version of Android it is, so we use the word "may" instead of "will". %1$s is replaced by the brand name (e.g. Firefox). -->
+  <!-- Message to warn users that applying an alternative app icon may require an app restart and will remove existing shortcuts because of the OS limitations. Whether or not the app closes depends on what version of Android it is, so we use the word "may" instead of "will". %1$s is replaced by the brand name (e.g. Subzero). -->
   <string name="restart_and_shortcuts_removal_warning_dialog_body">نشان اے بدل کننگ ہوم اسکرین ٹی نما خوندی کروکا کل ویبڈس و شارٹ کٹ اتے کشک. \n\nدا %1$s بند مرو. پدا ملنگ کن تینا پوسکنا نشان آ دو خلبو.</string>
   <!-- Dialog button text for confirming the possible app restart and new icon selection -->
   <string name="restart_warning_dialog_button_positive_2">نشان اے بدل کبو</string>
@@ -739,7 +739,7 @@
   <!--
     This is a message shown to the user when too many errors have occurred with the extensions process and they have been disabled.
     The user can decide if they would like to continue trying to start extensions or if they'd rather continue without them.
-    %1$s is the name of the app (for example "Firefox").
+    %1$s is the name of the app (for example "Subzero").
   -->
   <string name="extension_process_crash_dialog_message">اسہ یا زیات ودنگاک کاریم کننگ الار، و نما سسٹم اے ناپائدار کریر. %1$s ودنگ(اتے) پدا ملنگ نا کوشست کننگ ٹی ناکام مس.\n\nنما دا سیشن ٹی ودنگاک پدا ملنگپرور.\n\nودنگ اتے کشنگ یا نالائخ کننگ دا ویل اے جوڑ کننگ کرو.</string>
   <!--
@@ -784,7 +784,7 @@
   <string name="sync_never_synced_summary">گڈیکو ہمگام: ہچ</string>
   <!--
     Text for displaying the default device name.
-    %1$s is the name of the app (for example "Firefox"). %2$s is the device manufacturer name
+    %1$s is the name of the app (for example "Subzero"). %2$s is the device manufacturer name
     and %3$s is the device model.
   -->
   <string name="default_device_name_2">%2$s%3$s اٹے %1$s</string>
@@ -1053,7 +1053,7 @@
   <string name="remove_top_site">مٹائفبو</string>
   <!-- Text for the menu button to delete a top site from history -->
   <string name="delete_from_history">تاریخچہ ان مٹائفبو</string>
-  <!-- Postfix for private WebApp titles. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Postfix for private WebApp titles. %1$s is the name of the app (for example "Subzero"). -->
   <string name="pwa_site_controls_title_private">%1$s (ڈکوئ موڈ)</string>
   <!-- Title for introducing tab groups via an onboarding card shown in the tab manager. -->
   <string name="tab_group_onboarding_item_title">ٹیب مچی اس جوڑ کبو</string>
@@ -1218,7 +1218,7 @@
   <string name="download_content_type_filter_image">تصویراک</string>
   <!-- Text for the filter button to show only video files in the downloads list -->
   <string name="download_content_type_filter_video">ویڈیوک</string>
-  <!-- The description of the Web Compat Reporter feature, which has a "learn more" button text for navigating to a SUMO link to learn more about reporting a broken site. %1$s is the name of the app (for example "Firefox") and %2$s is the learn more button. -->
+  <!-- The description of the Web Compat Reporter feature, which has a "learn more" button text for navigating to a SUMO link to learn more about reporting a broken site. %1$s is the name of the app (for example "Subzero") and %2$s is the learn more button. -->
   <string name="webcompat_reporter_description_3">نما رپورٹ %1$s نا ویل اتے سرپند مننگ و جوڑ کننگ ٹی ننے کمک کیک تاکہ کل کن جوان مرے. %2$s</string>
   <!-- The button text for navigating to the SUMO link to learn more about reporting a broken site. -->
   <string name="webcompat_reporter_learn_more">پین ہیل کبو</string>
@@ -1246,7 +1246,7 @@
   <string name="webcompat_reporter_reason_site_is_deceptive">دا ویبڈس گمراہ کروک اوسے</string>
   <!-- Close tab button text on the tab crash page -->
   <string name="tab_crash_close">ٹیباتے بند کبو</string>
-  <!-- Unsubmitted crash dialog title, %s is the name of the app (for example "Firefox"). -->
+  <!-- Unsubmitted crash dialog title, %s is the name of the app (for example "Subzero"). -->
   <string name="unsubmitted_crash_dialog_title_2">%s پنا. رپورٹ اے رای کیرے؟</string>
   <!-- Unsubmitted crash dialog checkbox label for automatically sending reports in the future -->
   <string name="unsubmitted_crash_dialog_checkbox_label">تینٹ پننگ نا رپورٹ اتے رائ کے</string>
@@ -1469,7 +1469,7 @@
   <!-- Content description announced when a device is selected in the share dialog -->
   <string name="send_to_devices_device_selected_content_description">گچین مروک</string>
   <!-- The dialog text shown when additional devices are not available -->
-  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">ٹیب اس رائ کننگ کن، کم ان کم اسہ پین ڈیوائس ٹی Firefox ٹی سائن ان کبو.</string>
+  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">ٹیب اس رائ کننگ کن، کم ان کم اسہ پین ڈیوائس ٹی Subzero ٹی سائن ان کبو.</string>
   <!-- Add new device screen title -->
   <string name="sync_add_new_device_title">ڈیوائس اے رائ کبو</string>
   <!-- Send tab to synced devices: Authentication error button - Allows user to re-authenticate -->
@@ -1478,14 +1478,14 @@
     Text shown in the notification that pops up to remind the user to set fenix as default browser.
     The app name is in the text, due to limitations with localizing Nimbus experiments
   -->
-  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">دا Firefox اے تینا اصل ویبگشت کروک جوڑ کبو</string>
+  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">دا Subzero اے تینا اصل ویبگشت کروک جوڑ کبو</string>
   <!--
     Privacy report notification
 
     Name of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app.
   -->
   <string name="notification_privacy_report_channel_name">رازداری نا رپورٹ</string>
-  <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Firefox) -->
+  <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Subzero) -->
   <string name="notification_privacy_report_channel_description">دا %1$s نشان ایتک کہ نما ویبگشت نا ٹی اخس ٹریکر توننگار.</string>
   <!--
     Snackbar
@@ -1541,8 +1541,8 @@
   <string name="sign_in_with_camera">تینا کیمرہ تون سائن ان کبو</string>
   <!-- Text shown for settings option for sign with email -->
   <string name="sign_in_with_email">یا ای میل تون</string>
-  <!-- Text shown for settings option for create new account text.'Firefox' intentionally hardcoded here. -->
-  <string name="sign_in_create_account_text" tools:ignore="BrandUsage"><![CDATA[اکاونٹ اف؟ <u>جوڑ کبو</u> تاکہ Firefox ایلو ڈیوائس اتیتون ہمگام مرے.]]></string>
+  <!-- Text shown for settings option for create new account text.'Subzero' intentionally hardcoded here. -->
+  <string name="sign_in_create_account_text" tools:ignore="BrandUsage"><![CDATA[اکاونٹ اف؟ <u>جوڑ کبو</u> تاکہ Subzero ایلو ڈیوائس اتیتون ہمگام مرے.]]></string>
   <!-- Title of the confirmation dialog shown when the user signs out of their account -->
   <string name="sign_out_dialog_title">اکاونٹ ان سائن اوٹ کیرے؟</string>
   <!-- Body of the confirmation dialog shown when the user signs out of their account -->
@@ -1697,7 +1697,7 @@
   <string name="preferences_email_masks_suggest_summary">انباکس ٹی فضول ای میل تیان تینا اصل ای میل اے محفوظ تخبو. منہ ویبڈس ای میل ماسک تون کاریم کپسہ.</string>
   <!-- Text that links to additional information about the Email Masks -->
   <string name="preferences_email_masks_suggest_learn_more">پین ہیل کبو</string>
-  <!-- Title for the Manage Email Masks links to Firefox Relay dashboard -->
+  <!-- Title for the Manage Email Masks links to Subzero Relay dashboard -->
   <string name="preferences_email_masks_manage_title">ای میل ماسکاتے نظم کبو</string>
   <!-- Link text that opens additional information about the browser VPN -->
   <string name="ip_protection_learn_more">پین ہیل کبو</string>
@@ -1762,8 +1762,8 @@
   <!-- Browser menu button that removes a shortcut from the home fragment -->
   <string name="browser_menu_remove_from_shortcuts">شارٹ کٹ اتیان کشبو</string>
   <!-- Text displayed when user has no tabs that have been synced -->
-  <string name="synced_tabs_no_tabs" tools:ignore="BrandUsage">نما ایلو ڈیوائس اتیا Firefox ٹی ہچو ٹیب ملوک اف.</string>
-  <!-- Text displayed on a button in the synced tabs screen to link users to sign in when a user is not signed in to Firefox Sync -->
+  <string name="synced_tabs_no_tabs" tools:ignore="BrandUsage">نما ایلو ڈیوائس اتیا Subzero ٹی ہچو ٹیب ملوک اف.</string>
+  <!-- Text displayed on a button in the synced tabs screen to link users to sign in when a user is not signed in to Subzero Sync -->
   <string name="synced_tabs_sign_in_button">ہمگام کننگ کن سائن ان کبو</string>
   <!--
     Top Sites
@@ -1820,11 +1820,11 @@
     %2$s is the name of the language that the page was translated to, for example, "English".
   -->
   <string name="translations_bottom_sheet_title_translation_completed">صفحہ %1$s ان %2$s ٹی مٹ مس</string>
-  <!-- Title for the translation dialog that allows a user to translate the webpage when a user uses the translation feature the first time. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Title for the translation dialog that allows a user to translate the webpage when a user uses the translation feature the first time. %1$s is the name of the app (for example "Subzero"). -->
   <string name="translations_bottom_sheet_title_first_time">%1$s ٹی خاص مٹ و بدل اے اربو</string>
   <!-- Additional information on the translation dialog that appears when a user uses the translation feature the first time. %1$s is a link using translations_bottom_sheet_info_message_learn_more as text. -->
   <string name="translations_bottom_sheet_info_message">نما رازداری کن، مٹ اک نما ڈیوائس اے ہچ الیپسہ. پوسکنو دووی و بہتریک زو برسہ او! %1$s</string>
-  <!-- Text that links to additional information about the Firefox translations feature. -->
+  <!-- Text that links to additional information about the Subzero translations feature. -->
   <string name="translations_bottom_sheet_info_message_learn_more">پین ہیل کبو</string>
   <!-- Label for the dropdown to select which language to translate from on the translations dialog. Usually the translate from language selected will be the same as the page language. -->
   <string name="translations_bottom_sheet_translate_from">دووی ان مٹ</string>
@@ -1854,7 +1854,7 @@
   <string name="translation_option_bottom_sheet_never_translate_in_language">%1$s اے ہچ مٹ کپ</string>
   <!-- Toggle switch label that allows a user to set the setting if they would like the browser to never translate the site the user is currently visiting. -->
   <string name="translation_option_bottom_sheet_never_translate_site">دا ویبڈس اے ہچ مٹ کپ</string>
-  <!-- Button text for the button that will take the user to a website to learn more about how translations works in the given app. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Button text for the button that will take the user to a website to learn more about how translations works in the given app. %1$s is the name of the app (for example "Subzero"). -->
   <string name="translation_option_bottom_sheet_about_translations">%1$s ٹی مٹ و بدل نا باروٹ</string>
   <!-- Content description (not visible, for screen readers etc.) for closing the translations bottom sheet. -->
   <string name="translation_option_bottom_sheet_close_content_description">مٹ نا شیٹ اے بند کبو</string>
@@ -1892,12 +1892,12 @@
   <string name="protection_panel_banner_not_protected_title">نم سوگوئی اے بند کرینورے</string>
   <!--
     Description text for the protection panel banner when tracking protection is disabled.
-    %s is the name of the app (for example "Firefox").
+    %s is the name of the app (for example "Subzero").
   -->
   <string name="protection_panel_banner_not_protected_description">%s چھٹی اٹے. نن مشورہ ایتنہ کہ سوگوئی اے پدا ملبو.</string>
   <!--
     Title text for the protection panel banner when tracking protection is enabled.
-    %s is the name of the app (for example "Firefox").
+    %s is the name of the app (for example "Subzero").
   -->
   <string name="protection_panel_banner_protected_title">%s گارڈ اٹے</string>
   <plurals name="protection_panel_banner_protected_blocked_trackers_description">
@@ -1925,7 +1925,7 @@
   <string name="protection_panel_etp_disabled_no_trackers_blocked">ٹریکراک توروک افس</string>
   <!-- Link text to navigate to privacy and security settings from the protection panel. -->
   <string name="protection_panel_privacy_and_security_settings_2">رازداری نا سیٹنگاک</string>
-  <!-- Certificate panel - Title of the section that contains the website's certificate information (issued to, issued by, etc.) as verified by Firefox (thus guaranteeing the HTTPS connection is secure) -->
+  <!-- Certificate panel - Title of the section that contains the website's certificate information (issued to, issued by, etc.) as verified by Subzero (thus guaranteeing the HTTPS connection is secure) -->
   <string name="certificate_details_panel_secure_connection_title">محفوظ کنیکشن</string>
   <!-- Certificate panel - Label for the organization, locality and country the website's certificate was issued to -->
   <string name="certificate_details_panel_issued_to_label">سرٹیفکیٹ دادے جاری مس:</string>
@@ -1997,28 +1997,28 @@
   <!--
     Root certificate expiration warnings
 
-    These strings for homepage cards and push notifications to be pushed to users running outdated versions of Firefox. We want to encourage these users to update to the latest version so their extensions and other features don't stop working when Firefox's old root certificate expires on 2025-03-14. For more information, see this SUMO article: https://support.mozilla.org/kb/root-certificate-expiration !
+    These strings for homepage cards and push notifications to be pushed to users running outdated versions of Subzero. We want to encourage these users to update to the latest version so their extensions and other features don't stop working when Subzero's old root certificate expires on 2025-03-14. For more information, see this SUMO article: https://support.mozilla.org/kb/root-certificate-expiration !
 
     Homepage card button to open Google Play Store. "Update" is a verb.
   -->
   <string name="certificate_warning_homepage_card_update_now_button" tools:ignore="UnusedResources">داسہ اپڈیٹ کبو</string>
-  <!-- Push notification title about old Firefox version. Note: The word "Firefox" should NOT be translated. -->
-  <string name="certificate_warning_push_notification_pnw2_title" tools:ignore="BrandUsage,UnusedResources">نم Firefox نا متکنو ورژن اسیٹی ارے</string>
+  <!-- Push notification title about old Subzero version. Note: The word "Subzero" should NOT be translated. -->
+  <string name="certificate_warning_push_notification_pnw2_title" tools:ignore="BrandUsage,UnusedResources">نم Subzero نا متکنو ورژن اسیٹی ارے</string>
   <!-- Subtitle for a setup checklist with 3 steps when the first task is completed. -->
   <string name="setup_checklist_subtitle_3_steps_first_step">جوان شروع! نم 3 قدم ان 1 اس پورہ کرینورے.</string>
-  <!-- Subtitle for a setup checklist with 3 steps completed state. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Subtitle for a setup checklist with 3 steps completed state. %1$s is the name of the app (for example "Subzero"). -->
   <string name="setup_checklist_subtitle_3_steps_completed_state">نم کل 3 قدم اتے پورہ کرینورے. %1$s نا تیزی، رازداری، و حفاظت نا مزہ البو.</string>
   <!-- Subtitle for a setup checklist with 6 steps when the first task is completed. -->
   <string name="setup_checklist_subtitle_6_steps_first_step">جوان شروع! نم 6 قدم ان 1 پورہ کرینورے.</string>
   <!-- Subtitle for the setup checklist when the second task is completed. -->
   <string name="setup_checklist_subtitle_6_steps_second_step">نم 6 قدم ان 2 پورہ کرینورے. جوان ترقی!</string>
-  <!-- Subtitle for a setup checklist with 6 steps completed state. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Subtitle for a setup checklist with 6 steps completed state. %1$s is the name of the app (for example "Subzero"). -->
   <string name="setup_checklist_subtitle_6_steps_completed_state">نم سیٹ اپ نا کل 6 قدم اتے پورہ کرینورے. %1$s نا تیزی، رازداری، و حفاظت نا مزہ البو.</string>
   <!-- Subtitle for a setup checklist with 5 steps when the first task is completed. -->
   <string name="setup_checklist_subtitle_5_steps_first_step">جوان شروع! نم 5 قدم ان 1 اس پورہ کرینورے.</string>
   <!-- Subtitle for the setup checklist when the second task is completed. -->
   <string name="setup_checklist_subtitle_5_steps_second_step">نم 5 قدم ان 2 پورہ کرینورے. جوان ترقی!</string>
-  <!-- Subtitle for a setup checklist with 5 steps completed state. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Subtitle for a setup checklist with 5 steps completed state. %1$s is the name of the app (for example "Subzero"). -->
   <string name="setup_checklist_subtitle_5_steps_completed_state">نم سیٹ اپ نا کل 5 قدم اتے پورہ کرینورے. %1$s نا تیزی، رازداری، و حفاظت نا مزہ البو.</string>
   <!-- The title of the sign-in task for the setup checklist -->
   <string name="setup_checklist_task_account_sync">تینا اکاونٹ ٹی سائن ان کبو</string>
@@ -2027,10 +2027,10 @@
   <!--
     Review prompt
 
-    Title for a prompt asking the user about their experience using the app. %1$s is the name of the app (for example "Firefox").
+    Title for a prompt asking the user about their experience using the app. %1$s is the name of the app (for example "Subzero").
   -->
   <string name="review_prompt_pre_prompt_header">%1$s نا باروٹ انت پارے؟</string>
-  <!-- Label for a button proceeding to rate the app on Google Play Store. %1$s is the name of the app (for example "Firefox"). -->
+  <!-- Label for a button proceeding to rate the app on Google Play Store. %1$s is the name of the app (for example "Subzero"). -->
   <string name="review_prompt_rate_button">دا %1$s اے Play Store ٹی استار ایتبو</string>
   <!--
     Settings Search Strings
@@ -2093,7 +2093,7 @@
   <string name="lens_opt_out_title">پٹبو Google Lens تون</string>
   <!-- Button in the first-run Google Lens bottom sheet that leaves Google Lens without using it -->
   <string name="lens_opt_out_not_now_button">داسہ نہ</string>
-  <!-- The text on the dialog on the Firefox Labs screen for the negative button when toggling "on" and "off" experimental features. This is used to cancel the action and return to the previous screen. -->
+  <!-- The text on the dialog on the Subzero Labs screen for the negative button when toggling "on" and "off" experimental features. This is used to cancel the action and return to the previous screen. -->
   <string name="firefox_labs_dialog_cancel_button">کینسل</string>
   <!-- The text for the button that adds the signature the user has typed to the PDF. -->
   <string name="pdf_tools_signature_add_button">شاغبو</string>

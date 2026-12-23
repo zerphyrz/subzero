@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Subzero star, used as the Start Page icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/mozac_ui_icons_fill"
+        android:pathData="M54,8 Q56.7,40 59.8,47.8 Q67.6,50.9 100,54 Q67.6,57.1 59.8,60.2 Q56.7,68 54,100 Q51.3,68 48.2,60.2 Q40.4,57.1 8,54 Q40.4,50.9 48.2,47.8 Q51.3,40 54,8 Z" />
+</vector>

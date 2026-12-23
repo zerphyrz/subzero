@@ -4,16 +4,16 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Material3 color variables -->
-    <color name="fx_mobile_primary">@color/novaViolet70</color>
+    <color name="fx_mobile_primary">#FFD63A52</color>
     <color name="fx_mobile_on_primary">@color/novaWhite</color>
     <color name="fx_mobile_primary_container">@color/novaViolet20</color>
     <color name="fx_mobile_on_primary_container">@color/novaVioletDesaturated90</color>
-    <color name="fx_mobile_primary_inverse">@color/novaViolet20</color>
+    <color name="fx_mobile_primary_inverse">#FFE5485F</color>
     <color name="fx_mobile_secondary">@color/novaGray50</color>
     <color name="fx_mobile_on_secondary">@color/novaWhite</color>
     <color name="fx_mobile_secondary_container">@color/novaVioletDesaturated10</color>
     <color name="fx_mobile_on_secondary_container">@color/novaVioletDesaturated90</color>
-    <color name="fx_mobile_tertiary">@color/novaViolet50</color>
+    <color name="fx_mobile_tertiary">#FFD63A52</color>
     <color name="fx_mobile_on_tertiary">@color/novaWhite</color>
     <color name="fx_mobile_tertiary_container">@color/novaViolet0</color>
     <color name="fx_mobile_on_tertiary_container">@color/novaVioletDesaturated90</color>
@@ -57,7 +57,7 @@
     <color name="fx_mobile_icon_private">@color/novaViolet50</color>
     <color name="fx_mobile_scrim">@color/novaBlackA50</color>
 
-    <color name="fx_mobile_splashscreen_background">#FCF3EE</color>
+    <color name="fx_mobile_splashscreen_background">#FF000000</color>
 
     <!-- Design system color variables -->
 
