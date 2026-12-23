@@ -55,6 +55,8 @@ import androidx.core.content.edit
 import mozilla.components.compose.base.theme.Theme
 import org.mozilla.fenix.R
 import org.mozilla.fenix.ext.components
+import org.mozilla.fenix.subzero.SubzeroChrome.subzeroTabStripColor
+import org.mozilla.fenix.subzero.SubzeroChrome.subzeroToolbarColor
 import org.mozilla.fenix.theme.FirefoxTheme
 import mozilla.components.ui.icons.R as iconsR
 
@@ -225,8 +227,59 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
 
                 SectionTitle("DARK BACKGROUND")
                 Group {
-                    BackgroundPicker(selected = prefs.background) {
-                        prefs.background = it
+                    BackgroundPicker(
+                        selected = prefs.background,
+                        custom = prefs.customBackground,
+                        onPick = {
+                            prefs.background = it
+                            prefs.customBackground = null
+                            onChanged()
+                        },
+                        onCustom = {
+                            prefs.customBackground = it
+                            onChanged()
+                        },
+                    )
+                }
+
+                SectionTitle("TABS")
+                Group {
+                    Text(
+                        "Tab corners",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(start = 18.dp, top = 14.dp),
+                    )
+                    ChipRow(
+                        options = SubzeroTabStyle.entries,
+                        selected = prefs.tabStyle,
+                        label = { it.label },
+                        preview = { TabShapePreview(it) },
+                    ) {
+                        prefs.tabStyle = it
+                        onChanged()
+                    }
+                    SwitchRow(label = "Accent line on the active tab", checked = prefs.accentActiveTab) {
+                        prefs.accentActiveTab = it
+                        onChanged()
+                    }
+                }
+
+                SectionTitle("START PAGE")
+                Group {
+                    Text(
+                        "Animated backdrop",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(start = 18.dp, top = 14.dp),
+                    )
+                    ChipRow(
+                        options = SubzeroBackdrop.entries,
+                        selected = prefs.startBackdrop,
+                        label = { it.label },
+                        preview = { BackdropPreview(it) },
+                    ) {
+                        prefs.startBackdrop = it
                         onChanged()
                     }
                 }
@@ -266,10 +319,19 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
                             fontSize = 13.sp,
                             modifier = Modifier.padding(start = 18.dp, top = 4.dp),
                         )
-                        BackgroundPicker(selected = prefs.privateBackground) {
-                            prefs.privateBackground = it
-                            onChanged()
-                        }
+                        BackgroundPicker(
+                            selected = prefs.privateBackground,
+                            custom = prefs.privateCustomBackground,
+                            onPick = {
+                                prefs.privateBackground = it
+                                prefs.privateCustomBackground = null
+                                onChanged()
+                            },
+                            onCustom = {
+                                prefs.privateCustomBackground = it
+                                onChanged()
+                            },
+                        )
                     }
                 }
 
@@ -420,21 +482,123 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
 
     @OptIn(ExperimentalLayoutApi::class)
     @Composable
-    private fun BackgroundPicker(selected: SubzeroBackground, onPick: (SubzeroBackground) -> Unit) {
+    private fun BackgroundPicker(
+        selected: SubzeroBackground,
+        custom: Long?,
+        onPick: (SubzeroBackground) -> Unit,
+        onCustom: (Long) -> Unit,
+    ) {
+        var showPicker by remember { mutableStateOf(false) }
         FlowRow(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SubzeroBackground.entries.forEach { bg ->
-                val isSelected = bg == selected
+                BackgroundTile(
+                    label = bg.label,
+                    isSelected = custom == null && bg == selected,
+                    background = Color(bg.background),
+                    bar = Color(bg.high),
+                    onClick = { onPick(bg) },
+                )
+            }
+            val resolved = custom?.let { SubzeroBackgroundColors.of(selected, it) }
+            BackgroundTile(
+                label = if (custom != null) "Custom" else "Custom…",
+                isSelected = custom != null,
+                background = resolved?.let { Color(it.background) },
+                bar = resolved?.let { Color(it.high) },
+                onClick = { showPicker = true },
+            )
+        }
+        if (custom != null) {
+            Text(
+                "Custom  ${subzeroHex(SubzeroBackgroundColors.of(selected, custom).background)}",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(start = 16.dp, bottom = 10.dp),
+            )
+        }
+        if (showPicker) {
+            SubzeroColorPickerDialog(
+                initial = custom ?: selected.background,
+                title = "Custom background",
+                onDismiss = { showPicker = false },
+                onPick = {
+                    showPicker = false
+                    onCustom(it)
+                },
+            )
+        }
+    }
+
+    /** One background swatch; with a null [background] it is the rainbow "custom" tile. */
+    @Composable
+    private fun BackgroundTile(label: String, isSelected: Boolean, background: Color?, bar: Color?, onClick: () -> Unit) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(4.dp),
+        ) {
+            Box(
+                modifier =
+                    Modifier.size(width = 64.dp, height = 52.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .border(
+                            width = if (isSelected) 3.dp else 1.dp,
+                            color =
+                                if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
+                            shape = RoundedCornerShape(14.dp),
+                        )
+                        .background(
+                            if (background != null) {
+                                Brush.linearGradient(listOf(background, background))
+                            } else {
+                                Brush.sweepGradient(subzeroHueColors())
+                            }
+                        )
+                        .padding(8.dp),
+                contentAlignment = if (background != null) Alignment.BottomCenter else Alignment.Center,
+            ) {
+                if (background != null && bar != null) {
+                    Box(Modifier.fillMaxWidth().height(16.dp).clip(RoundedCornerShape(6.dp)).background(bar))
+                } else {
+                    Text("+", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 11.sp)
+        }
+    }
+
+    /** A row of selectable option cards with a small live preview each. */
+    @OptIn(ExperimentalLayoutApi::class)
+    @Composable
+    private fun <T> ChipRow(
+        options: List<T>,
+        selected: T,
+        label: (T) -> String,
+        preview: @Composable (T) -> Unit,
+        onPick: (T) -> Unit,
+    ) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            options.forEach { option ->
+                val isSelected = option == selected
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { onPick(bg) }.padding(4.dp),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { onPick(option) }.padding(4.dp),
                 ) {
                     Box(
                         modifier =
-                            Modifier.size(width = 64.dp, height = 52.dp)
+                            Modifier.size(width = 84.dp, height = 56.dp)
                                 .clip(RoundedCornerShape(14.dp))
                                 .border(
                                     width = if (isSelected) 3.dp else 1.dp,
@@ -446,18 +610,40 @@ class SubzeroCustomizeActivity : AppCompatActivity() {
                                         },
                                     shape = RoundedCornerShape(14.dp),
                                 )
-                                .background(Color(bg.background))
-                                .padding(8.dp),
-                        contentAlignment = Alignment.BottomCenter,
+                                .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        Box(
-                            Modifier.fillMaxWidth().height(16.dp).clip(RoundedCornerShape(6.dp)).background(Color(bg.high))
-                        )
+                        preview(option)
                     }
                     Spacer(Modifier.height(4.dp))
-                    Text(bg.label, color = MaterialTheme.colorScheme.onSurface, fontSize = 11.sp)
+                    Text(label(option), color = MaterialTheme.colorScheme.onSurface, fontSize = 11.sp)
                 }
             }
+        }
+    }
+
+    @Composable
+    private fun TabShapePreview(style: SubzeroTabStyle) {
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().height(14.dp).background(MaterialTheme.colorScheme.subzeroTabStripColor))
+            Box(
+                Modifier.fillMaxWidth()
+                    .height(18.dp)
+                    .background(MaterialTheme.colorScheme.subzeroTabStripColor)
+                    .padding(start = 12.dp, end = 30.dp)
+                    .clip(RoundedCornerShape(topStart = style.cornerDp.dp, topEnd = style.cornerDp.dp))
+                    .background(MaterialTheme.colorScheme.subzeroToolbarColor)
+            )
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.subzeroToolbarColor))
+        }
+    }
+
+    @Composable
+    private fun BackdropPreview(backdrop: SubzeroBackdrop) {
+        if (backdrop == SubzeroBackdrop.NONE) {
+            Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            SubzeroBackdropCanvas(backdrop = backdrop, modifier = Modifier.fillMaxSize())
         }
     }
 

@@ -76,7 +76,12 @@ private fun toHsv(argb: Long): FloatArray =
  * A Quetta-style custom color picker: a saturation/brightness square, a hue slider and a hex field.
  */
 @Composable
-fun SubzeroColorPickerDialog(initial: Long, onDismiss: () -> Unit, onPick: (Long) -> Unit) {
+fun SubzeroColorPickerDialog(
+    initial: Long,
+    title: String = "Custom color",
+    onDismiss: () -> Unit,
+    onPick: (Long) -> Unit,
+) {
     val start = remember { toHsv(initial) }
     var hue by remember { mutableFloatStateOf(start[0]) }
     var sat by remember { mutableFloatStateOf(start[1]) }
@@ -98,7 +103,7 @@ fun SubzeroColorPickerDialog(initial: Long, onDismiss: () -> Unit, onPick: (Long
                     .background(colors.surfaceContainerHigh)
                     .padding(20.dp)
         ) {
-            Text("Custom color", color = colors.onSurface, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+            Text(title, color = colors.onSurface, fontSize = 20.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(16.dp))
 
             // Saturation (x) / brightness (y) square.

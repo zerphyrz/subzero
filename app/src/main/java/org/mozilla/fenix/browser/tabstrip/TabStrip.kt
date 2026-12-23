@@ -39,6 +39,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import org.mozilla.fenix.subzero.subzeroLongPress
+import org.mozilla.fenix.subzero.subzero
+import org.mozilla.fenix.subzero.SubzeroTabContextMenu
+import org.mozilla.fenix.subzero.SubzeroPinnedTabs
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -132,9 +142,9 @@ private fun Modifier.subzeroTabFlares(enabled: Boolean, color: Color, radius: Dp
     }
 }
 
-private val subzeroTabFlareRadius = 10.dp
 
-private val subzeroTabShape: Shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+private val subzeroPinnedTabWidth = 52.dp
+private val subzeroAccentLineHeight = 3.dp
 private val tabStripListContentStartPadding = 8.dp
 private val titleFadeWidth = 16.dp
 
@@ -344,7 +354,14 @@ private fun TabsList(
 ) {
     BoxWithConstraints(modifier = modifier) {
         val listState = rememberLazyListState()
-        val tabWidth = calculateTabWidth(state.tabs.size)
+        val context = LocalContext.current
+        val pinnedCount = state.tabs.count { SubzeroPinnedTabs.isPinned(context, it.id) }
+        val tabWidth =
+            calculateTabWidth(
+                tabCount = (state.tabs.size - pinnedCount).coerceAtLeast(1),
+                reserved = (subzeroPinnedTabWidth + spaceBetweenTabs) * pinnedCount,
+            )
+        val flareRadius = context.subzero.tabStyle.flareDp.dp
 
         val reorderState =
             createListReorderState(
@@ -368,7 +385,7 @@ private fun TabsList(
                     )
                     .selectableGroup(),
             state = listState,
-            contentPadding = PaddingValues(start = tabStripListContentStartPadding, end = subzeroTabFlareRadius),
+            contentPadding = PaddingValues(start = tabStripListContentStartPadding, end = flareRadius),
         ) {
             itemsIndexed(
                 items = state.tabs,
@@ -379,15 +396,17 @@ private fun TabsList(
                     key = itemState.id,
                     position = index,
                 ) {
+                    val isPinned = SubzeroPinnedTabs.isPinned(context, itemState.id)
                     TabItem(
                         state = itemState,
+                        isPinned = isPinned,
                         onCloseTabClick = onCloseTabClick,
                         onSelectedTabClick = onSelectedTabClick,
                         colors = colors,
                         modifier =
                             Modifier.padding(end = spaceBetweenTabs)
                                 .animateItem()
-                                .width(tabWidth)
+                                .width(if (isPinned) subzeroPinnedTabWidth else tabWidth)
                                 .thenConditional(
                                     modifier = Modifier.semantics { traversalIndex = -1f },
                                     predicate = { itemState.isSelected },
@@ -430,8 +449,8 @@ private fun TabsList(
  * @return The calculated width for each tab, constrained between min and max tab widths.
  */
 @Composable
-private fun BoxWithConstraintsScope.calculateTabWidth(tabCount: Int): Dp {
-    val availableWidth = maxWidth - tabStripListContentStartPadding
+private fun BoxWithConstraintsScope.calculateTabWidth(tabCount: Int, reserved: Dp = 0.dp): Dp {
+    val availableWidth = maxWidth - tabStripListContentStartPadding - reserved
     return ((availableWidth / tabCount) - spaceBetweenTabs).coerceIn(
         minimumValue = minTabStripItemWidth,
         maximumValue = maxTabStripItemWidth,
@@ -442,6 +461,7 @@ private fun BoxWithConstraintsScope.calculateTabWidth(tabCount: Int): Dp {
 @Suppress("LongMethod", "CognitiveComplexMethod")
 private fun TabItem(
     state: TabStripItem,
+    isPinned: Boolean = false,
     modifier: Modifier = Modifier,
     colors: TabStripColors,
     onCloseTabClick: (id: String, isPrivate: Boolean) -> Unit,
@@ -449,19 +469,49 @@ private fun TabItem(
 ) {
     val backgroundColor = colors.tabItemBackgroundColors.get(state.isSelected)
     val closeTabLabel = stringResource(R.string.close_tab)
+    val context = LocalContext.current
+    val style = context.subzero.tabStyle
+    val showAccentLine = state.isSelected && context.subzero.accentActiveTab
+    val accent = MaterialTheme.colorScheme.primary
+    var menuOpen by remember { mutableStateOf(false) }
 
     TabStripCard(
         modifier =
             modifier
-                .subzeroTabFlares(enabled = state.isSelected, color = backgroundColor, radius = subzeroTabFlareRadius)
+                .subzeroTabFlares(enabled = state.isSelected, color = backgroundColor, radius = style.flareDp.dp)
                 .height(tabItemHeight),
         backgroundColor = backgroundColor,
         border = null,
-        shape = subzeroTabShape,
+        shape = RoundedCornerShape(topStart = style.cornerDp.dp, topEnd = style.cornerDp.dp),
     ) {
+        SubzeroTabContextMenu(
+            expanded = menuOpen,
+            tabId = state.id,
+            onDismiss = { menuOpen = false },
+            onCloseTab = { onCloseTabClick(state.id, state.isPrivate) },
+        )
+        if (isPinned) {
+            Box(
+                modifier =
+                    Modifier.fillMaxSize()
+                        .subzeroAccentLine(showAccentLine, accent)
+                        .subzeroLongPress(onLongPress = { menuOpen = true }, onDragAfterLongPress = { menuOpen = false })
+                        .clickable { onSelectedTabClick(state.id, state.url) }
+                        .semantics {
+                            role = Role.Tab
+                            selected = state.isSelected
+                        },
+                contentAlignment = Alignment.Center,
+            ) {
+                TabStripIcon(url = state.url, icon = state.icon)
+            }
+            return@TabStripCard
+        }
         Row(
             modifier =
                 Modifier.fillMaxSize()
+                    .subzeroAccentLine(showAccentLine, accent)
+                    .subzeroLongPress(onLongPress = { menuOpen = true }, onDragAfterLongPress = { menuOpen = false })
                     .clickable { onSelectedTabClick(state.id, state.url) }
                     .semantics {
                         role = Role.Tab
@@ -534,6 +584,21 @@ private fun TabItem(
                 Spacer(modifier = Modifier.size(8.dp))
             }
         }
+    }
+}
+
+/** Subzero: a short accent-colored line along the top of the active tab. */
+private fun Modifier.subzeroAccentLine(enabled: Boolean, color: Color): Modifier {
+    if (!enabled) return this
+    return drawBehind {
+        val inset = 14.dp.toPx()
+        val height = subzeroAccentLineHeight.toPx()
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(inset, 0f),
+            size = Size((size.width - inset * 2).coerceAtLeast(height), height),
+            cornerRadius = CornerRadius(height, height),
+        )
     }
 }
 

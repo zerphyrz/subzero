@@ -17,7 +17,7 @@ private const val CONTAINER_ALPHA = 0.35f
 fun subzeroColorScheme(
     base: ColorScheme,
     accent: SubzeroAccentColor,
-    background: SubzeroBackground,
+    background: SubzeroBackgroundColors,
     isLight: Boolean,
 ): ColorScheme {
     val accentColor = Color(accent.color)
